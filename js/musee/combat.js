@@ -12,7 +12,7 @@ const BOSS = {
   climat: 'Le Smog Géant',
   numerique: 'Le Grand Bug',
 };
-const CLE = 'musee-progres-v1';
+const CLE = 'musee-progres-v2'; // v2 : ailes en 3 périodes (l'ancienne progression est ignorée)
 const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
 
