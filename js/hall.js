@@ -10,7 +10,7 @@ async function demarrer() {
     li.className = 'porte';
     li.style.setProperty('--c', s.couleur);
     const reels = s.objets.filter((o) => o.statut === 'reel').length;
-    li.innerHTML = `<a href="salle.html?id=${s.id}">
+    li.innerHTML = `<a href="musee.html?salle=${s.id}">
       <h3>${s.titre}</h3>
       <p>${s.intro}</p>
       <p class="legende">${s.objets.length} œuvres, dont ${s.objets.length - reels} souvenirs du futur</p>

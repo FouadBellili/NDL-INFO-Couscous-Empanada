@@ -3,18 +3,6 @@
   "titre": "Climat et planète",
   "couleur": "#38b764",
   "intro": "Réparer ce qui pouvait l'être, et apprendre à vivre autrement.",
-  "carte": [
-    "################",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#.......S......#",
-    "#..............#",
-    "#######PP#######"
-  ],
   "objets": [
     {
       "id": "accord-paris",
@@ -26,8 +14,8 @@
       "source": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat",
       "alt": "La Terre vue de l'espace, océans bleus et continents verts",
       "statut": "reel",
-      "x": 2,
-      "y": 2,
+      "x": 34,
+      "y": 16,
       "image": "assets/climat/accord-paris.png"
     },
     {
@@ -40,8 +28,8 @@
       "source": "https://www.irena.org/publications/2021/Jun/Renewable-Power-Costs-in-2020",
       "alt": "Un panneau solaire bleu sous un soleil jaune",
       "statut": "reel",
-      "x": 6,
-      "y": 2,
+      "x": 38,
+      "y": 16,
       "image": "assets/climat/solaire.png"
     },
     {
@@ -54,8 +42,8 @@
       "source": "https://fr.wikipedia.org/wiki/Couche_d%27ozone",
       "alt": "La Terre entourée d'une couche protectrice bleu clair",
       "statut": "reel",
-      "x": 10,
-      "y": 2,
+      "x": 42,
+      "y": 16,
       "image": "assets/climat/ozone.png"
     },
     {
@@ -68,8 +56,8 @@
       "source": "https://fr.wikipedia.org/wiki/Trait%C3%A9_sur_la_haute_mer",
       "alt": "Un poisson bleu au-dessus des vagues",
       "statut": "reel",
-      "x": 13,
-      "y": 2,
+      "x": 34,
+      "y": 23,
       "image": "assets/climat/haute-mer.png"
     },
     {
@@ -81,8 +69,8 @@
       "pourquoi": "Le ciment produisait près de 8 % des émissions mondiales. Ce nouveau matériau a transformé chaque bâtiment en petit puits de carbone.",
       "alt": "Un bloc de béton gris d'où pousse une petite plante",
       "statut": "imagine",
-      "x": 3,
-      "y": 5,
+      "x": 38,
+      "y": 23,
       "image": "assets/climat/beton-co2.png"
     },
     {
@@ -94,8 +82,8 @@
       "pourquoi": "Coraux plus résistants à la chaleur, pêche raisonnée et baisse des émissions : les récifs protègent de nouveau les côtes et nourrissent des millions de personnes.",
       "alt": "Des coraux rouges, orange et violets sur du sable",
       "statut": "imagine",
-      "x": 12,
-      "y": 5,
+      "x": 42,
+      "y": 23,
       "image": "assets/climat/coraux.png"
     }
   ]

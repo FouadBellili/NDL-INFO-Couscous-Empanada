@@ -1,0 +1,49 @@
+.musee-page main { max-width: 1280px; padding-top: 1rem; }
+.musee-titre { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.8rem; }
+.musee-titre h1 { margin: 0; }
+.musee-titre .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ecran {
+  --echelle: 3;
+  position: relative; margin: 0 auto; overflow: hidden; overflow: clip;
+  width: var(--vue-l, 100%); height: var(--vue-h, 60vh); max-width: 100%;
+  border: 4px solid #000; box-shadow: 0 0 0 4px var(--couleur-salle, #c9a66b), 10px 10px 0 4px #000;
+  background: #0b0a14; transition: box-shadow 0.6s;
+}
+.ecran-cadre { display: flex; justify-content: center; }
+#jeu { position: absolute; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; display: block; }
+#jeu:focus-visible { outline: none; }
+.ecran:has(#jeu:focus-visible) { box-shadow: 0 0 0 4px var(--couleur-accent), 10px 10px 0 4px #000; }
+.monde { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.cible {
+  position: absolute; pointer-events: auto; cursor: pointer; padding: 0; margin: 0;
+  left: calc(var(--x) * 16px * var(--echelle)); top: calc(var(--y) * 16px * var(--echelle));
+  width: calc(var(--l, 1) * 16px * var(--echelle)); height: calc(var(--h, 1) * 16px * var(--echelle));
+  background: transparent; border: 0;
+}
+.cible:hover { outline: 2px dashed rgba(255, 205, 117, 0.7); outline-offset: 2px; }
+.cible:focus-visible { outline: 4px solid var(--couleur-accent); outline-offset: 2px; }
+.hud { position: absolute; inset: 0; pointer-events: none; }
+.lieu {
+  position: absolute; left: 10px; top: 10px; font-family: var(--police-titre); font-size: 0.6rem;
+  background: rgba(26, 28, 44, 0.85); border: 3px solid #000; border-left: 8px solid var(--couleur-salle, #c9a66b); padding: 0.45rem 0.6rem; color: #fff;
+}
+#mini { position: absolute; right: 10px; top: 10px; width: 138px; height: 120px; image-rendering: pixelated; border: 3px solid #000; background: rgba(11, 10, 20, 0.85); box-shadow: 3px 3px 0 #000; }
+.bandeau {
+  position: absolute; left: 50%; top: 18%; transform: translate(-50%, -12px); opacity: 0; text-align: center;
+  background: rgba(26, 28, 44, 0.92); border: 4px solid #000; border-top: 10px solid var(--couleur-salle, #c9a66b);
+  padding: 0.9rem 1.3rem; width: max-content; max-width: min(34rem, 86%); box-shadow: 6px 6px 0 #000;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.bandeau.visible { opacity: 1; transform: translate(-50%, 0); }
+.bandeau strong { display: block; font-family: var(--police-titre); font-size: clamp(0.7rem, 2vw, 1rem); color: var(--couleur-accent); margin-bottom: 0.4rem; }
+.bandeau span { font-size: 0.95rem; }
+.chargement { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--police-titre); font-size: 0.7rem; background: #0b0a14; }
+.chargement[hidden] { display: none; }
+.commandes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin: 1.2rem auto 0; font-size: 0.92rem; color: var(--couleur-texte-doux); max-width: 60rem; }
+.commandes kbd { font-family: var(--police-titre); font-size: 0.55rem; background: var(--couleur-surface); border: 2px solid #000; padding: 0.15rem 0.35rem; color: #fff; }
+.liste-salle { max-width: 50rem; margin: 1.5rem auto 0; }
+.liste-salle summary { cursor: pointer; font-weight: 700; }
+.liste-salle ul ul { padding-left: 1.2rem; }
+.liste-salle button { background: none; border: 0; color: var(--couleur-lien); text-decoration: underline; cursor: pointer; font: inherit; padding: 0.2rem 0; text-align: left; }
+@media (max-width: 600px) { #mini { width: 92px; height: 80px; } .lieu { font-size: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .bandeau { transition: none; } }

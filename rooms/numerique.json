@@ -3,18 +3,6 @@
   "titre": "Numérique et société",
   "couleur": "#5d275d",
   "intro": "Des outils numériques ouverts, sûrs et au service de tous.",
-  "carte": [
-    "################",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#.......S......#",
-    "#..............#",
-    "#######PP#######"
-  ],
   "objets": [
     {
       "id": "raspberry-pi",
@@ -26,8 +14,8 @@
       "source": "https://fr.wikipedia.org/wiki/Raspberry_Pi",
       "alt": "Une petite carte électronique verte avec une framboise",
       "statut": "reel",
-      "x": 2,
-      "y": 2,
+      "x": 17,
+      "y": 35,
       "image": "assets/numerique/raspberry-pi.png"
     },
     {
@@ -40,8 +28,8 @@
       "source": "https://fr.wikipedia.org/wiki/Let%27s_Encrypt",
       "alt": "Un cadenas doré fermé",
       "statut": "reel",
-      "x": 6,
-      "y": 2,
+      "x": 21,
+      "y": 35,
       "image": "assets/numerique/lets-encrypt.png"
     },
     {
@@ -54,8 +42,8 @@
       "source": "https://fr.wikipedia.org/wiki/Wikidata",
       "alt": "Des barres rouges, vertes et bleues",
       "statut": "reel",
-      "x": 10,
-      "y": 2,
+      "x": 24,
+      "y": 35,
       "image": "assets/numerique/wikidata.png"
     },
     {
@@ -68,8 +56,8 @@
       "source": "https://fr.wikipedia.org/wiki/R%C3%A8glement_g%C3%A9n%C3%A9ral_sur_la_protection_des_donn%C3%A9es",
       "alt": "Un bouclier bleu entouré d'étoiles jaunes",
       "statut": "reel",
-      "x": 13,
-      "y": 2,
+      "x": 28,
+      "y": 35,
       "image": "assets/numerique/rgpd.png"
     },
     {
@@ -81,8 +69,8 @@
       "pourquoi": "Conçue avec et par les personnes sourdes, cette technologie libre a rendu plus faciles l'école, le travail et la vie de tous les jours.",
       "alt": "Deux mains qui signent au-dessus d'un écran de sous-titres",
       "statut": "imagine",
-      "x": 3,
-      "y": 5,
+      "x": 17,
+      "y": 30,
       "image": "assets/numerique/langues-signes.png"
     },
     {
@@ -94,8 +82,8 @@
       "pourquoi": "Sites légers, appareils réparables et gardés plus longtemps, centres de données chauffant les villes : l'éco-conception est devenue la norme.",
       "alt": "Un signal wifi au-dessus d'une feuille verte",
       "statut": "imagine",
-      "x": 12,
-      "y": 5,
+      "x": 28,
+      "y": 30,
       "image": "assets/numerique/internet-sobre.png"
     }
   ]

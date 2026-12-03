@@ -6,5 +6,5 @@ export async function chargerVisite() {
 }
 export function urlEtape(visite, n) {
   if (n >= visite.length) return 'index.html#fin-visite';
-  return `salle.html?id=${encodeURIComponent(visite[n].salle)}&visite=${n}`;
+  return `musee.html?visite=${n}`;
 }

@@ -3,18 +3,6 @@
   "titre": "Santé et vivant",
   "couleur": "#b13e53",
   "intro": "Soigner, comprendre et protéger le vivant.",
-  "carte": [
-    "################",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#.......S......#",
-    "#..............#",
-    "#######PP#######"
-  ],
   "objets": [
     {
       "id": "arnm",
@@ -26,8 +14,8 @@
       "source": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN",
       "alt": "Une seringue au liquide bleu clair",
       "statut": "reel",
-      "x": 2,
-      "y": 2,
+      "x": 3,
+      "y": 16,
       "image": "assets/sante/arnm.png"
     },
     {
@@ -40,8 +28,8 @@
       "source": "https://fr.wikipedia.org/wiki/CRISPR-Cas9",
       "alt": "Une double hélice d'ADN et une paire de ciseaux",
       "statut": "reel",
-      "x": 6,
-      "y": 2,
+      "x": 7,
+      "y": 16,
       "image": "assets/sante/crispr.png"
     },
     {
@@ -54,8 +42,8 @@
       "source": "https://fr.wikipedia.org/wiki/AlphaFold",
       "alt": "Un ruban vert replié comme une protéine",
       "statut": "reel",
-      "x": 10,
-      "y": 2,
+      "x": 11,
+      "y": 16,
       "image": "assets/sante/alphafold.png"
     },
     {
@@ -68,8 +56,8 @@
       "source": "https://fr.wikipedia.org/wiki/Vaccin_contre_le_paludisme",
       "alt": "Un moustique et un bouclier vert",
       "statut": "reel",
-      "x": 13,
-      "y": 2,
+      "x": 3,
+      "y": 23,
       "image": "assets/sante/paludisme.png"
     },
     {
@@ -81,8 +69,8 @@
       "pourquoi": "La résistance aux antibiotiques était l'une des grandes menaces du siècle. Partager ouvertement les données a permis de la faire reculer partout, y compris dans les pays les plus pauvres.",
       "alt": "Une gélule rouge et blanche",
       "statut": "imagine",
-      "x": 3,
-      "y": 5,
+      "x": 7,
+      "y": 23,
       "image": "assets/sante/antibiotiques.png"
     },
     {
@@ -94,8 +82,8 @@
       "pourquoi": "Plus besoin de changer de vaccin chaque hiver. Le risque d'une grande pandémie grippale a fortement baissé.",
       "alt": "Un bouclier bleu qui entoure un virus vert",
       "statut": "imagine",
-      "x": 12,
-      "y": 5,
+      "x": 11,
+      "y": 23,
       "image": "assets/sante/grippe.png"
     }
   ]
