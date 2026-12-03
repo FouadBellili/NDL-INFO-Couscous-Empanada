@@ -306,7 +306,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     }
     combat.maj(dt);
     // déplacement
-    const vitesse = joueur.chemin.length > 6 ? 220 : 300;
+    const vitesse = joueur.chemin.length > 6 ? 200 : 273;
     if (joueur.t < 1) { joueur.t = Math.min(1, joueur.t + dt / vitesse); joueur.marche += dt; if (joueur.t >= 1) majProche(); }
     if (joueur.t >= 1) {
       if (joueur.chemin.length) {
