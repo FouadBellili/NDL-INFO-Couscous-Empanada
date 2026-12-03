@@ -93,7 +93,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   function ouvrirPorte(p) {
     if (p.ouvert) return;
     p.ouvert = true;
-    if (mouvementReduit()) p.ouverture = 1;
+    // le déplacement est déclenché par le visiteur : il reste fluide même en mouvement réduit
   }
 
   function devant() { const [dx, dy] = DIRS[joueur.dir]; return [joueur.x + dx, joueur.y + dy]; }
@@ -153,7 +153,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const c = caseDevant(o);
     if (!c) return o;
     const [x, y, dir] = c;
-    const route = marcher && !mouvementReduit() ? chemin(joueur.x, joueur.y, x, y) : null;
+    const route = marcher ? chemin(joueur.x, joueur.y, x, y) : null;
     if (route && route.length) {
       joueur.chemin = route; joueur.puis = () => { joueur.dir = dir; majProche(); puis && puis(o); };
     } else {
@@ -230,7 +230,6 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const [ex, ey] = p.entree;
     const dedans = zoneDe(joueur.x, joueur.y) === p.salle;
     if (dedans) { const [cx, cy] = p.cases[0]; allerEn(p.sens === 'h' ? cx : cx + (cx < 22 ? 2 : -2), p.sens === 'h' ? cy + (cy < 20 ? 2 : -2) : cy); }
-    else if (mouvementReduit()) { joueur.x = ex; joueur.y = ey; joueur.t = 1; majProche(); centrer(true); }
     else allerEn(ex, ey);
   }
 
@@ -284,7 +283,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
 
   function positionJoueur() {
     // mouvement réduit : pas de glissement entre les cases, mais le même rythme de marche
-    const e = joueur.t >= 1 || mouvementReduit() ? 0 : 1 - joueur.t;
+    const e = joueur.t >= 1 ? 0 : 1 - joueur.t;
     return [(joueur.x + joueur.dx * e) * T, (joueur.y + joueur.dy * e) * T];
   }
   function centrer(net) {
@@ -292,7 +291,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const vx = canvas.width, vy = canvas.height;
     const tx = Math.max(0, Math.min(W * T - vx, px + 8 - vx / 2));
     const ty = Math.max(0, Math.min(H * T - vy, py + 8 - vy / 2));
-    if (net || mouvementReduit()) { camera.x = tx; camera.y = ty; } else { camera.x += (tx - camera.x) * 0.14; camera.y += (ty - camera.y) * 0.14; }
+    if (net) { camera.x = tx; camera.y = ty; } else { camera.x += (tx - camera.x) * 0.14; camera.y += (ty - camera.y) * 0.14; }
   }
 
   // ---------- Boucle ----------
