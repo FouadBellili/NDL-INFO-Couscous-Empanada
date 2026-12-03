@@ -1,0 +1,102 @@
+{
+  "id": "numerique",
+  "titre": "Numérique et société",
+  "couleur": "#5d275d",
+  "intro": "Des outils numériques ouverts, sûrs et au service de tous.",
+  "carte": [
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#.......S......#",
+    "#..............#",
+    "#######PP#######"
+  ],
+  "objets": [
+    {
+      "id": "raspberry-pi",
+      "nom": "Le Raspberry Pi",
+      "annee": 2012,
+      "auteurs": "Fondation Raspberry Pi",
+      "resume": "Un ordinateur grand comme une carte de crédit, vendu environ 35 dollars.",
+      "pourquoi": "Conçu pour apprendre la programmation à l'école, il a été vendu à des dizaines de millions d'exemplaires et utilisé dans des milliers de projets créatifs.",
+      "source": "https://fr.wikipedia.org/wiki/Raspberry_Pi",
+      "alt": "Une petite carte électronique verte avec une framboise",
+      "statut": "reel",
+      "x": 2,
+      "y": 2,
+      "image": "assets/numerique/raspberry-pi.png"
+    },
+    {
+      "id": "lets-encrypt",
+      "nom": "Let's Encrypt, le web chiffré pour tous",
+      "annee": 2015,
+      "auteurs": "Internet Security Research Group (association à but non lucratif)",
+      "resume": "Des certificats HTTPS gratuits et automatiques pour n'importe quel site web.",
+      "pourquoi": "Avant, sécuriser un site coûtait cher et était compliqué. Aujourd'hui, la grande majorité des pages web sont chiffrées.",
+      "source": "https://fr.wikipedia.org/wiki/Let%27s_Encrypt",
+      "alt": "Un cadenas doré fermé",
+      "statut": "reel",
+      "x": 6,
+      "y": 2,
+      "image": "assets/numerique/lets-encrypt.png"
+    },
+    {
+      "id": "wikidata",
+      "nom": "Wikidata, la base de connaissances libre",
+      "annee": 2012,
+      "auteurs": "Fondation Wikimedia et ses bénévoles",
+      "resume": "Une immense base de données libre, que tout le monde peut lire et améliorer.",
+      "pourquoi": "Plus de 100 millions d'éléments sont reliés entre eux, en toutes les langues. Elle alimente Wikipédia, la recherche et des milliers d'applications.",
+      "source": "https://fr.wikipedia.org/wiki/Wikidata",
+      "alt": "Des barres rouges, vertes et bleues",
+      "statut": "reel",
+      "x": 10,
+      "y": 2,
+      "image": "assets/numerique/wikidata.png"
+    },
+    {
+      "id": "rgpd",
+      "nom": "Le RGPD protège les données personnelles",
+      "annee": 2016,
+      "auteurs": "Union européenne",
+      "resume": "Un règlement qui donne à chacun des droits sur ses données personnelles.",
+      "pourquoi": "Adopté en 2016 et appliqué depuis 2018, il a inspiré des lois similaires dans de nombreux pays.",
+      "source": "https://fr.wikipedia.org/wiki/R%C3%A8glement_g%C3%A9n%C3%A9ral_sur_la_protection_des_donn%C3%A9es",
+      "alt": "Un bouclier bleu entouré d'étoiles jaunes",
+      "statut": "reel",
+      "x": 13,
+      "y": 2,
+      "image": "assets/numerique/rgpd.png"
+    },
+    {
+      "id": "langues-signes",
+      "nom": "La traduction instantanée des langues des signes",
+      "annee": 2033,
+      "auteurs": "Souvenir du futur : communautés sourdes et chercheurs",
+      "resume": "Des lunettes traduisent en direct la langue des signes en voix, et la voix en sous-titres.",
+      "pourquoi": "Conçue avec et par les personnes sourdes, cette technologie libre a rendu plus faciles l'école, le travail et la vie de tous les jours.",
+      "alt": "Deux mains qui signent au-dessus d'un écran de sous-titres",
+      "statut": "imagine",
+      "x": 3,
+      "y": 5,
+      "image": "assets/numerique/langues-signes.png"
+    },
+    {
+      "id": "internet-sobre",
+      "nom": "L'Internet sobre",
+      "annee": 2040,
+      "auteurs": "Souvenir du futur : développeurs et hébergeurs du monde entier",
+      "resume": "Le numérique consomme deux fois moins d'énergie qu'en 2026, tout en servant plus de monde.",
+      "pourquoi": "Sites légers, appareils réparables et gardés plus longtemps, centres de données chauffant les villes : l'éco-conception est devenue la norme.",
+      "alt": "Un signal wifi au-dessus d'une feuille verte",
+      "statut": "imagine",
+      "x": 12,
+      "y": 5,
+      "image": "assets/numerique/internet-sobre.png"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée des souvenirs du futur · 2006-2046</title>
+<meta name="description" content="Un musée en pixel art des réussites de l'Humanité entre 2006 et 2046, ouvert à toutes et tous. Nuit de l'Info 2026.">
+<link rel="icon" href="assets/brand/logo.png" type="image/png">
+<link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hall.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="index.html"><img class="pixel" src="assets/brand/logo.png" alt="" width="16" height="16"><span>Musée des souvenirs du futur</span></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Hall d’accueil</a></li>
+    <li><a href="oeuvres.html">Toutes les œuvres</a></li>
+    <li><a href="salle.html?id=espace">Commencer la visite libre</a></li>
+  </ul></nav>
+</header>
+<main id="contenu" tabindex="-1">
+<section class="hero">
+  <img class="pixel" src="assets/brand/logo.png" alt="" width="16" height="16">
+  <h1>Musée des souvenirs du futur</h1>
+  <p>Une IA nous a projetés en 2046, puis ramenés en 2026. Avant que nos souvenirs ne s’effacent, nous avons rassemblé ici les plus belles réussites de l’Humanité entre 2006 et 2046 : celles qui ont déjà eu lieu, et celles que nous avons aperçues dans le futur.</p>
+  <div class="actions">
+    <a class="bouton" id="lien-visite" href="salle.html?id=espace&amp;visite=0">▶ Visite guidée</a>
+    <a class="bouton secondaire" href="salle.html?id=espace">Visite libre</a>
+    <a class="bouton secondaire" href="oeuvres.html">Toutes les œuvres</a>
+  </div>
+  <p id="fin-visite" tabindex="-1" hidden><strong>Merci pour votre visite !</strong> À vous de construire la suite.</p>
+</section>
+<section class="plan" aria-labelledby="titre-plan">
+  <h2 id="titre-plan">Plan du musée</h2>
+  <p class="legende">Quatre salles thématiques. Dans chaque salle, déplacez votre personnage avec les flèches (ou Z Q S D) et appuyez sur Entrée devant une œuvre. Vous pouvez aussi cliquer directement sur une œuvre, ou la parcourir avec la touche Tab.</p>
+  <ul class="portes" id="portes"></ul>
+  <p class="legende"><span class="badge-imagine">Souvenir du futur</span> Les œuvres datées après 2026 n’ont pas encore eu lieu : nous les avons imaginées.</p>
+</section>
+</main>
+<footer class="pied">
+  <ul>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="confidentialite.html">Confidentialité</a></li>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="credits.html">Crédits et licences</a></li>
+    <li><a href="https://github.com/FouadBellili/NDL-INFO-Couscous-Empanada">Code source</a></li>
+  </ul>
+  <p>Réalisé pendant la Nuit de l’Info 2026 par l’équipe Couscous-Empanada. Code sous licence MIT, contenus sous licence CC BY-SA 4.0. Aucun cookie, aucun traceur.</p>
+</footer>
+<div id="annonce" class="sr-only" aria-live="polite"></div>
+<script type="module" src="js/hall.js"></script>
+</body>
+</html>

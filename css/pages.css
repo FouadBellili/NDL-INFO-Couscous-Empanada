@@ -1,0 +1,4 @@
+.page-texte { max-width: 46rem; }
+.page-texte h2 { margin-top: 2rem; }
+.page-texte table { border-collapse: collapse; width: 100%; }
+.page-texte th, .page-texte td { border: 2px solid var(--couleur-surface); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }

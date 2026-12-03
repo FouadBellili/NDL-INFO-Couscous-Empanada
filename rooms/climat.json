@@ -1,0 +1,102 @@
+{
+  "id": "climat",
+  "titre": "Climat et planète",
+  "couleur": "#38b764",
+  "intro": "Réparer ce qui pouvait l'être, et apprendre à vivre autrement.",
+  "carte": [
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#.......S......#",
+    "#..............#",
+    "#######PP#######"
+  ],
+  "objets": [
+    {
+      "id": "accord-paris",
+      "nom": "L'Accord de Paris sur le climat",
+      "annee": 2015,
+      "auteurs": "195 pays réunis à la COP21",
+      "resume": "Presque tous les pays du monde s'engagent à limiter le réchauffement bien en dessous de 2 °C.",
+      "pourquoi": "C'était la première fois qu'un accord climatique concernait tous les pays, riches comme pauvres. Il oblige chacun à présenter et renforcer régulièrement ses efforts.",
+      "source": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat",
+      "alt": "La Terre vue de l'espace, océans bleus et continents verts",
+      "statut": "reel",
+      "x": 2,
+      "y": 2,
+      "image": "assets/climat/accord-paris.png"
+    },
+    {
+      "id": "solaire",
+      "nom": "L'électricité solaire devient bon marché",
+      "annee": 2020,
+      "auteurs": "Chercheurs, ingénieurs et industriels du monde entier",
+      "resume": "Entre 2010 et 2020, le coût de l'électricité produite par les grandes centrales solaires a baissé d'environ 85 %.",
+      "pourquoi": "Le solaire est devenu l'une des sources d'électricité les moins chères. Des villages sans réseau électrique ont pu s'équiper.",
+      "source": "https://www.irena.org/publications/2021/Jun/Renewable-Power-Costs-in-2020",
+      "alt": "Un panneau solaire bleu sous un soleil jaune",
+      "statut": "reel",
+      "x": 6,
+      "y": 2,
+      "image": "assets/climat/solaire.png"
+    },
+    {
+      "id": "ozone",
+      "nom": "La couche d'ozone se répare",
+      "annee": 2023,
+      "auteurs": "Tous les pays signataires du Protocole de Montréal",
+      "resume": "Les experts de l'ONU confirment que le « trou » de la couche d'ozone se referme peu à peu.",
+      "pourquoi": "Interdire les gaz qui l'abîmaient a marché. C'est la preuve que la coopération mondiale peut réparer un problème environnemental global.",
+      "source": "https://fr.wikipedia.org/wiki/Couche_d%27ozone",
+      "alt": "La Terre entourée d'une couche protectrice bleu clair",
+      "statut": "reel",
+      "x": 10,
+      "y": 2,
+      "image": "assets/climat/ozone.png"
+    },
+    {
+      "id": "haute-mer",
+      "nom": "Le traité sur la haute mer",
+      "annee": 2023,
+      "auteurs": "États membres des Nations unies",
+      "resume": "Un accord pour protéger la vie marine dans les eaux qui n'appartiennent à aucun pays.",
+      "pourquoi": "La haute mer couvre près de la moitié de la planète. Le traité permet d'y créer des aires marines protégées.",
+      "source": "https://fr.wikipedia.org/wiki/Trait%C3%A9_sur_la_haute_mer",
+      "alt": "Un poisson bleu au-dessus des vagues",
+      "statut": "reel",
+      "x": 13,
+      "y": 2,
+      "image": "assets/climat/haute-mer.png"
+    },
+    {
+      "id": "beton-co2",
+      "nom": "Le béton qui capture le carbone",
+      "annee": 2036,
+      "auteurs": "Souvenir du futur : coopératives de bâtisseurs",
+      "resume": "Un béton qui stocke du CO₂ au lieu d'en rejeter.",
+      "pourquoi": "Le ciment produisait près de 8 % des émissions mondiales. Ce nouveau matériau a transformé chaque bâtiment en petit puits de carbone.",
+      "alt": "Un bloc de béton gris d'où pousse une petite plante",
+      "statut": "imagine",
+      "x": 3,
+      "y": 5,
+      "image": "assets/climat/beton-co2.png"
+    },
+    {
+      "id": "coraux",
+      "nom": "Le retour des récifs coralliens",
+      "annee": 2045,
+      "auteurs": "Souvenir du futur : plongeurs, scientifiques et communautés côtières",
+      "resume": "Des récifs qu'on croyait perdus sont à nouveau pleins de vie.",
+      "pourquoi": "Coraux plus résistants à la chaleur, pêche raisonnée et baisse des émissions : les récifs protègent de nouveau les côtes et nourrissent des millions de personnes.",
+      "alt": "Des coraux rouges, orange et violets sur du sable",
+      "statut": "imagine",
+      "x": 12,
+      "y": 5,
+      "image": "assets/climat/coraux.png"
+    }
+  ]
+}

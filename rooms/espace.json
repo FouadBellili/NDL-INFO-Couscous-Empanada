@@ -1,0 +1,102 @@
+{
+  "id": "espace",
+  "titre": "Espace",
+  "couleur": "#3b5dc9",
+  "intro": "Regarder plus loin, aller plus loin : les réussites qui ont agrandi notre ciel.",
+  "carte": [
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#.......S......#",
+    "#..............#",
+    "#######PP#######"
+  ],
+  "objets": [
+    {
+      "id": "jwst",
+      "nom": "Télescope spatial James Webb",
+      "annee": 2021,
+      "auteurs": "NASA, ESA et Agence spatiale canadienne",
+      "resume": "Un télescope géant, placé à 1,5 million de km de la Terre, qui voit les toutes premières galaxies.",
+      "pourquoi": "Fruit de 25 ans de travail de milliers de personnes de nombreux pays, il observe l'Univers en infrarouge avec une précision jamais atteinte. Il étudie aussi l'atmosphère de planètes autour d'autres étoiles.",
+      "source": "https://fr.wikipedia.org/wiki/James-Webb_(t%C3%A9lescope_spatial)",
+      "alt": "Le télescope James Webb avec son grand miroir doré en hexagones",
+      "statut": "reel",
+      "x": 2,
+      "y": 2,
+      "image": "assets/espace/jwst.png"
+    },
+    {
+      "id": "ondes",
+      "nom": "Première détection des ondes gravitationnelles",
+      "annee": 2015,
+      "auteurs": "Collaborations LIGO et Virgo",
+      "resume": "On a « entendu » pour la première fois deux trous noirs fusionner, à plus d'un milliard d'années-lumière.",
+      "pourquoi": "Einstein les avait prédites en 1916 sans croire qu'on les mesurerait un jour. Les détecteurs ont mesuré une déformation de l'espace plus petite qu'un proton. Une nouvelle façon d'observer l'Univers est née (prix Nobel 2017).",
+      "source": "https://fr.wikipedia.org/wiki/Premi%C3%A8re_observation_des_ondes_gravitationnelles",
+      "alt": "Des ondes en cercles autour de deux trous noirs",
+      "statut": "reel",
+      "x": 6,
+      "y": 2,
+      "image": "assets/espace/ondes.png"
+    },
+    {
+      "id": "rosetta",
+      "nom": "Rosetta et Philae, rendez-vous avec une comète",
+      "annee": 2014,
+      "auteurs": "Agence spatiale européenne (ESA)",
+      "resume": "Après 10 ans de voyage, une sonde a accompagné une comète et posé un petit robot à sa surface.",
+      "pourquoi": "C'était le premier atterrissage de l'histoire sur une comète. Les mesures ont aidé à comprendre de quoi était fait le Système solaire à sa naissance.",
+      "source": "https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)",
+      "alt": "La sonde Rosetta et ses panneaux solaires près d'une comète grise",
+      "statut": "reel",
+      "x": 10,
+      "y": 2,
+      "image": "assets/espace/rosetta.png"
+    },
+    {
+      "id": "ingenuity",
+      "nom": "Ingenuity, premier vol sur Mars",
+      "annee": 2021,
+      "auteurs": "NASA et Jet Propulsion Laboratory",
+      "resume": "Un hélicoptère de 1,8 kg a volé dans l'air très léger de Mars : le premier vol motorisé sur une autre planète.",
+      "pourquoi": "Prévu pour 5 vols d'essai, il en a réussi 72. Il a prouvé qu'on peut explorer d'autres mondes par les airs.",
+      "source": "https://fr.wikipedia.org/wiki/Ingenuity_(h%C3%A9licopt%C3%A8re)",
+      "alt": "Un petit hélicoptère à deux hélices posé sur le sol orange de Mars",
+      "statut": "reel",
+      "x": 13,
+      "y": 2,
+      "image": "assets/espace/ingenuity.png"
+    },
+    {
+      "id": "base-lunaire",
+      "nom": "Base lunaire internationale permanente",
+      "annee": 2038,
+      "auteurs": "Souvenir du futur : agences spatiales du monde entier",
+      "resume": "Des équipes de nombreux pays vivent et travaillent toute l'année sur la Lune.",
+      "pourquoi": "Construite en partie avec la poussière lunaire imprimée en 3D, elle sert de laboratoire partagé. Aucun pays n'en est propriétaire : c'est un bien commun de l'Humanité.",
+      "alt": "Un dôme transparent posé sur le sol gris de la Lune",
+      "statut": "imagine",
+      "x": 3,
+      "y": 5,
+      "image": "assets/espace/base-lunaire.png"
+    },
+    {
+      "id": "nettoyeur",
+      "nom": "Le grand nettoyage de l'orbite",
+      "annee": 2044,
+      "auteurs": "Souvenir du futur : coalition mondiale pour l'espace propre",
+      "resume": "Des petits satellites ramassent les débris qui encombraient l'orbite de la Terre.",
+      "pourquoi": "En 2026, plus d'un million de débris menaçaient les satellites. Vingt ans plus tard, l'orbite basse est redevenue sûre et des règles empêchent d'en laisser de nouveaux.",
+      "alt": "Un satellite qui attrape des débris avec un filet",
+      "statut": "imagine",
+      "x": 12,
+      "y": 5,
+      "image": "assets/espace/nettoyeur.png"
+    }
+  ]
+}

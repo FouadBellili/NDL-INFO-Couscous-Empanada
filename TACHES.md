@@ -1,5 +1,7 @@
 # Tâches : Fouad, Ali, Ambroise
 
+> **Statut (3 déc., 19h30) :** toutes les tâches ci-dessous ont été réalisées d’un coup sur la branche `claude/project-thread-4bz5da` (PR #1). Il reste à relire, tester et améliorer. Gardez la répartition des fichiers pour vos retouches.
+
 Spec complète : [docs/superpowers/specs/2026-12-03-musee-des-reussites-design.md](docs/superpowers/specs/2026-12-03-musee-des-reussites-design.md)
 
 **Règle d'or : chacun ne modifie que les fichiers qui lui appartiennent (tableau ci-dessous).** Si tu as besoin d'un changement dans un fichier d'un autre, demande-lui. Les seuls points de contact sont les **contrats** ci-dessous, fixés dès maintenant pour que personne n'attende personne.

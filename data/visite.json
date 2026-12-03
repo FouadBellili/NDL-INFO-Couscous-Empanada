@@ -1,0 +1,34 @@
+[
+  {
+    "salle": "espace",
+    "objet": "jwst"
+  },
+  {
+    "salle": "espace",
+    "objet": "base-lunaire"
+  },
+  {
+    "salle": "sante",
+    "objet": "arnm"
+  },
+  {
+    "salle": "sante",
+    "objet": "grippe"
+  },
+  {
+    "salle": "climat",
+    "objet": "ozone"
+  },
+  {
+    "salle": "climat",
+    "objet": "coraux"
+  },
+  {
+    "salle": "numerique",
+    "objet": "lets-encrypt"
+  },
+  {
+    "salle": "numerique",
+    "objet": "internet-sobre"
+  }
+]

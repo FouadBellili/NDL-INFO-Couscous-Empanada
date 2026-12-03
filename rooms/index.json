@@ -1,0 +1,26 @@
+[
+  {
+    "id": "espace",
+    "titre": "Espace",
+    "couleur": "#3b5dc9",
+    "intro": "Regarder plus loin, aller plus loin : les réussites qui ont agrandi notre ciel."
+  },
+  {
+    "id": "sante",
+    "titre": "Santé et vivant",
+    "couleur": "#b13e53",
+    "intro": "Soigner, comprendre et protéger le vivant."
+  },
+  {
+    "id": "climat",
+    "titre": "Climat et planète",
+    "couleur": "#38b764",
+    "intro": "Réparer ce qui pouvait l'être, et apprendre à vivre autrement."
+  },
+  {
+    "id": "numerique",
+    "titre": "Numérique et société",
+    "couleur": "#5d275d",
+    "intro": "Des outils numériques ouverts, sûrs et au service de tous."
+  }
+]

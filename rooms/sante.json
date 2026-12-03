@@ -1,0 +1,102 @@
+{
+  "id": "sante",
+  "titre": "Santé et vivant",
+  "couleur": "#b13e53",
+  "intro": "Soigner, comprendre et protéger le vivant.",
+  "carte": [
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#.......S......#",
+    "#..............#",
+    "#######PP#######"
+  ],
+  "objets": [
+    {
+      "id": "arnm",
+      "nom": "Les vaccins à ARN messager",
+      "annee": 2020,
+      "auteurs": "Katalin Karikó, Drew Weissman et de nombreuses équipes",
+      "resume": "Des vaccins qui apprennent au corps à se défendre, conçus en quelques jours et produits en quelques mois.",
+      "pourquoi": "Après des décennies de recherche longtemps peu soutenue, cette technique a permis de vacciner des milliards de personnes contre le Covid-19. Karikó et Weissman ont reçu le prix Nobel de médecine en 2023.",
+      "source": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN",
+      "alt": "Une seringue au liquide bleu clair",
+      "statut": "reel",
+      "x": 2,
+      "y": 2,
+      "image": "assets/sante/arnm.png"
+    },
+    {
+      "id": "crispr",
+      "nom": "Les ciseaux génétiques CRISPR-Cas9",
+      "annee": 2012,
+      "auteurs": "Emmanuelle Charpentier et Jennifer Doudna",
+      "resume": "Un outil qui permet de couper et corriger l'ADN de façon précise, simple et peu chère.",
+      "pourquoi": "Il ouvre la voie à des traitements de maladies génétiques. En 2023, un premier traitement basé sur CRISPR a été autorisé contre la drépanocytose. Prix Nobel de chimie 2020.",
+      "source": "https://fr.wikipedia.org/wiki/CRISPR-Cas9",
+      "alt": "Une double hélice d'ADN et une paire de ciseaux",
+      "statut": "reel",
+      "x": 6,
+      "y": 2,
+      "image": "assets/sante/crispr.png"
+    },
+    {
+      "id": "alphafold",
+      "nom": "AlphaFold prédit la forme des protéines",
+      "annee": 2020,
+      "auteurs": "DeepMind (Demis Hassabis, John Jumper) et la communauté scientifique",
+      "resume": "Une intelligence artificielle qui devine la forme 3D d'une protéine à partir de sa recette.",
+      "pourquoi": "Ce problème résistait depuis 50 ans. Les prédictions de plus de 200 millions de protéines ont été publiées librement pour tous les chercheurs. Prix Nobel de chimie 2024.",
+      "source": "https://fr.wikipedia.org/wiki/AlphaFold",
+      "alt": "Un ruban vert replié comme une protéine",
+      "statut": "reel",
+      "x": 10,
+      "y": 2,
+      "image": "assets/sante/alphafold.png"
+    },
+    {
+      "id": "paludisme",
+      "nom": "Les premiers vaccins contre le paludisme",
+      "annee": 2021,
+      "auteurs": "Organisation mondiale de la santé et chercheurs du monde entier",
+      "resume": "Pour la première fois, l'OMS recommande un vaccin contre le paludisme pour les enfants.",
+      "pourquoi": "Le paludisme tue encore des centaines de milliers d'enfants chaque année, surtout en Afrique. Un deuxième vaccin a été recommandé en 2023 et les campagnes de vaccination ont commencé.",
+      "source": "https://fr.wikipedia.org/wiki/Vaccin_contre_le_paludisme",
+      "alt": "Un moustique et un bouclier vert",
+      "statut": "reel",
+      "x": 13,
+      "y": 2,
+      "image": "assets/sante/paludisme.png"
+    },
+    {
+      "id": "antibiotiques",
+      "nom": "Les antibiotiques sur mesure",
+      "annee": 2034,
+      "auteurs": "Souvenir du futur : réseau mondial de laboratoires ouverts",
+      "resume": "Un médicament conçu en quelques heures pour la bactérie précise qui rend malade.",
+      "pourquoi": "La résistance aux antibiotiques était l'une des grandes menaces du siècle. Partager ouvertement les données a permis de la faire reculer partout, y compris dans les pays les plus pauvres.",
+      "alt": "Une gélule rouge et blanche",
+      "statut": "imagine",
+      "x": 3,
+      "y": 5,
+      "image": "assets/sante/antibiotiques.png"
+    },
+    {
+      "id": "grippe",
+      "nom": "Le vaccin universel contre la grippe",
+      "annee": 2041,
+      "auteurs": "Souvenir du futur : consortium international de recherche",
+      "resume": "Une seule vaccination protège contre toutes les grippes, même les nouvelles.",
+      "pourquoi": "Plus besoin de changer de vaccin chaque hiver. Le risque d'une grande pandémie grippale a fortement baissé.",
+      "alt": "Un bouclier bleu qui entoure un virus vert",
+      "statut": "imagine",
+      "x": 12,
+      "y": 5,
+      "image": "assets/sante/grippe.png"
+    }
+  ]
+}
