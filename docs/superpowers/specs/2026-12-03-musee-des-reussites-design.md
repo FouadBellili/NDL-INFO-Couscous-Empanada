@@ -109,7 +109,7 @@ Pourquoi : c'est la direction choisie par l'équipe, elle répond au sujet (sall
 
 Les compétences étant homogènes, chacun prend **une salle de bout en bout** plus **un chantier transversal**. Les trois premières heures posent une base commune ; ensuite on travaille en parallèle sans se marcher dessus (un fichier JSON et un dossier d'images par salle).
 
-| | Membre 1 | Membre 2 | Membre 3 |
+| | Fouad | Ali | Ambroise |
 |---|---|---|---|
 | **Chantier transversal** | Moteur : grille, personnage, collisions, chargement d'une salle | Zoom et cartel, accessibilité, page « Toutes les œuvres », visite guidée | Identité visuelle, sprites, hall d'accueil, pages légales, déploiement |
 | **Salle** | Espace | Santé et vivant | Climat et planète |
@@ -122,7 +122,7 @@ La 4e salle (*Numérique et société*) est prise par le premier qui finit.
 | Heure | Tout le monde | Jalons |
 |---|---|---|
 | 18h45-19h30 | Lire la spec, créer l'arborescence, choisir les 5 défis | Squelette publié sur GitHub Pages (une page « Bientôt ») |
-| 19h30-21h30 | M1 : déplacement sur une salle vide. M2 : `<dialog>` de zoom sur des données factices. M3 : palette, logo, premiers sprites, format JSON des objets | **21h30 : défis validés.** Une salle de test fonctionne de bout en bout |
+| 19h30-21h30 | Fouad : déplacement sur une salle vide. Ali : `<dialog>` de zoom sur des données factices. Ambroise : palette, logo, premiers sprites, format JSON des objets | **21h30 : défis validés.** Une salle de test fonctionne de bout en bout |
 | 21h30-1h00 | Chacun remplit sa salle (contenu + sprites), chantiers transversaux | 1h00 : 3 salles jouables en ligne |
 | 1h00-4h00 | Visite guidée, page « Toutes les œuvres », pages légales, lecture à voix haute | 4h00 : fonctionnalités gelées |
 | 4h00-6h30 | Tests clavier et lecteur d'écran, mesure EcoIndex, corrections, livrables des défis | |
@@ -139,4 +139,4 @@ La 4e salle (*Numérique et société*) est prise par le premier qui finit.
 
 ## 8. Questions ouvertes
 - **Cyberg (guide IA)** : si l'équipe le choisit à la place d'un autre défi, ce sera un module séparé et facultatif (le musée fonctionne sans), avec son propre petit service. Il faudra alors revoir la page Confidentialité et le budget GreenSkill. Décision à prendre avant 21h30.
-- Nom définitif du musée : à choisir par l'équipe (M3 propose 3 noms à 19h30).
+- Nom définitif du musée : à choisir par l'équipe (Ambroise propose 3 noms à 19h30).
