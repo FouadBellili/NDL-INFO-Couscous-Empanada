@@ -59,22 +59,22 @@ export function creerCombat({ annoncer, banniere, hud }) {
   function etatObjet(o) {
     if (!actif()) return 'libre';
     if (st.eveil && st.eveil.ennemis.some((m) => m.o === o && m.retour < 1)) return 'eveil';
-    if (!progres.salles.includes(o.salle.id)) return 'scelle';
+    if (api.plan.zones[o.zone]?.periode === 3 && !progres.salles.includes(o.salle.id)) return 'scelle';
     return 'libre';
   }
 
   // ---------- Boss ----------
   function entreeZone(zid) {
     const zi = api.plan.zones[zid];
-    if (!actif() || !zi || zi.periode !== 1 || salleLibre(zi.theme) || st.boss) return;
+    if (!actif() || !zi || zi.periode !== 3 || salleLibre(zi.theme) || st.boss) return;
     const z = zi.theme;
     const [x0, y0, x1, y1] = zi.rect;
     const bx = Math.floor((x0 + x1) / 2), by = Math.floor((y0 + y1) / 2);
-    const porte = api.plan.portes.find((p) => p.salle === z && p.type === 'boss');
+    const porte = api.plan.portes.find((p) => p.vers === zid);
     porte.ouvert = false; porte.verrou = true;
     st.boss = { zone: zid, salle: z, nom: BOSS[z], x: bx, y: by, pv: reglages.bossPV, max: reglages.bossPV, phase: 'intro', temps: 1400, vague: 0, alerte: null, flash: 0, porte, enchainer: 0 };
     st.coeurs = reglages.coeurs;
-    banniere(`${BOSS[z]} !`, 'La porte se referme. Évitez les cases rouges, puis frappez le boss quand il est étourdi.');
+    banniere(`${BOSS[z]} !`, 'Le gardien du futur vous barre la route. Évitez les cases rouges, puis frappez-le quand il est étourdi.');
     annoncer(`Combat : ${BOSS[z]}. Évitez les cases rouges. Quand le boss est étourdi, approchez-vous et attaquez avec Espace ou X.`);
     majHud();
   }
@@ -132,13 +132,14 @@ export function creerCombat({ annoncer, banniere, hud }) {
   }
 
   function liberer(z) {
+    st.zoneBoss = st.boss.zone;
     st.boss = null;
     progres.salles.push(z); sauver();
-    const p = api.plan.portes.find((x) => x.salle === z && x.type === 'boss');
+    const p = api.plan.portes.find((x) => x.vers === st.zoneBoss);
     p.verrou = false; p.ouvert = true;
     const titre = api.salles.find((s) => s.id === z).titre;
-    banniere('Aile libérée !', `${titre} : les œuvres de 2006 à 2020 sont à vous. Pour remonter le temps, ouvrez la porte du fond.`);
-    annoncer(`Bravo, aile ${titre} libérée. Pour passer à la période suivante, allez à la porte du temps au fond de la salle et appuyez sur Entrée : un combat commencera.`);
+    banniere('Aile libérée !', `${titre} : les souvenirs du futur, de 2031 à 2046, sont à vous.`);
+    annoncer(`Bravo, aile ${titre} libérée. Les œuvres de 2031 à 2046 sont dévoilées.`);
     st.coeurs = reglages.coeurs;
     majHud();
   }
@@ -209,8 +210,7 @@ export function creerCombat({ annoncer, banniere, hud }) {
   }
 
   function verrouillerPortes() {
-    for (const p of api.plan.portes) p.verrou = actif() && p.type === 'temps' && !progres.portes.includes(p.id);
-    for (const p of api.plan.portes) if (p.verrou) { p.ouvert = false; p.ouverture = 0; }
+    for (const p of api.plan.portes) if (p.type === 'temps') { p.verrou = actif() && !progres.portes.includes(p.id); if (p.verrou) { p.ouvert = false; p.ouverture = 0; } }
   }
 
   // ---------- Joueur ----------
@@ -463,7 +463,7 @@ export function creerCombat({ annoncer, banniere, hud }) {
     bloque: (x, y) => actif() && caseBoss(x, y),
     clignote: () => st.invul > 0 && Math.floor(st.invul / 90) % 2 === 0,
     porteVerrouillee,
-    raisonVerrou: (o) => (etatObjet(o) === 'eveil' ? 'Cette œuvre s’est réveillée : battez-la d’abord !' : `Cette œuvre est scellée : battez d’abord le boss à l’entrée de l’aile ${o.salle.titre}.`),
+    raisonVerrou: (o) => (etatObjet(o) === 'eveil' ? 'Cette œuvre s’est réveillée : battez-la d’abord !' : `Cette œuvre est scellée : battez d’abord le boss de cette salle.`),
     raisonPorte: (p) => (p.type === 'boss' ? 'La porte est verrouillée tant que le boss n’est pas vaincu.' : 'Cette porte du temps est verrouillée. Approchez-vous depuis la salle et appuyez sur Entrée pour lancer le combat.'),
   };
 }

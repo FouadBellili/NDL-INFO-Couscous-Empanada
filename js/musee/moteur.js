@@ -10,14 +10,14 @@ const TOUCHES = {
 };
 const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirObjet, surZone, surProche, bloque, combat, refus }) {
+export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirObjet, surZone, surProche, bloque, combat, refus, enigme, secretsOuverts = [] }) {
   const W = plan.largeur, H = plan.hauteur, carte = plan.carte;
   const ctx = canvas.getContext('2d');
   const objets = new Map();       // "x,y" -> objet
   const parId = new Map();
   for (const s of salles) for (const o of s.objets) { o.salle = s; objets.set(`${o.x},${o.y}`, o); parId.set(o.id, o); }
   const portes = new Map();       // "x,y" -> porte
-  for (const p of plan.portes) { p.ouverture = 0; p.ouvert = false; p.cases.forEach(([x, y], i) => portes.set(`${x},${y}`, { p, i })); }
+  for (const p of plan.portes) { p.ouverture = 0; p.ouvert = false; if (p.type === 'secret') { p.verrou = !secretsOuverts.includes(p.id); if (!p.verrou) { p.ouvert = true; p.ouverture = 1; } } p.cases.forEach(([x, y], i) => portes.set(`${x},${y}`, { p, i })); }
 
   const zoneDe = (x, y) => {
     for (const [id, { rect: [x0, y0, x1, y1] }] of Object.entries(plan.zones)) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return id;
@@ -50,7 +50,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
 
   // ---------- Lumières ----------
   const lumieres = [];
-  for (const o of objets.values()) lumieres.push({ x: o.x * T + 8, y: o.y * T + 4, r: 34, coul: A.THEMES[o.salle.id].lumiere, imagine: o.statut === 'imagine' });
+  for (const o of objets.values()) lumieres.push({ x: o.x * T + 8, y: o.y * T + 4, r: 34, coul: (A.THEMES[o.salle.id] || A.THEMES.secret).lumiere, imagine: o.statut === 'imagine' });
   const [fx0, fy0] = plan.fontaine;
   lumieres.push({ x: (fx0 + 1) * T, y: (fy0 + 1) * T, r: 60, coul: 'rgba(140,220,255,' });
   for (const p of plan.portes) { const [x, y] = p.cases[0]; lumieres.push({ x: x * T + (p.sens === 'h' ? 16 : 8), y: y * T + (p.sens === 'h' ? 12 : 16), r: 26, coul: 'rgba(255,205,117,' }); }
@@ -68,6 +68,19 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   const h = halo.getContext('2d');
   for (const l of lumieres) { const g = h.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.8); g.addColorStop(0, l.coul + '0.30)'); g.addColorStop(1, l.coul + '0)'); h.fillStyle = g; h.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2); }
 
+  // ---------- Salles secrètes cachées tant qu'elles ne sont pas découvertes ----------
+  const caches = {};
+  for (const p of plan.portes.filter((x) => x.type === 'secret')) {
+    const [x0, y0, x1, y1] = plan.zones[p.vers].rect;
+    const tuiles = [];
+    for (let y = y0 - 1; y <= y1 + 1; y++) for (let x = x0 - 1; x <= x1 + 1; x++) {
+      let partage = false;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const z = zoneDe(x + dx, y + dy); if (z && z !== p.vers) partage = true; }
+      if (!partage || zoneDe(x, y) === p.vers) tuiles.push([x, y]);
+    }
+    caches[p.id] = { p, tuiles };
+  }
+
   // ---------- Éléments triés par profondeur ----------
   const sprites = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -81,7 +94,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     sprites.push({ y: o.y, x: o.x, dessin: (cx, t) => { A.socle(cx, o.x * T, o.y * T, o.salle.id); const e = combat.etatObjet(o); if (e === 'libre') A.oeuvre(cx, images.get(o.id), o.x * T, o.y * T, mouvementReduit() ? 0 : t, dec); else if (e !== 'eveil') A.voile(cx, o.x * T, o.y * T, e, t); } });
   }
   sprites.push({ y: fy0 + 1, x: fx0, dessin: (cx, t) => A.fontaine(cx, fx0, fy0, fx0 * T, fy0 * T, mouvementReduit() ? 0 : t) });
-  for (const [k, { p, i: idx }] of portes) { const [x, y] = k.split(',').map(Number); sprites.push({ y: y - 0.5, x, dessin: (cx) => A.porte(cx, p.sens, idx, x * T, y * T, p.ouverture, p.salle) }); }
+  for (const [k, { p, i: idx }] of portes) { const [x, y] = k.split(',').map(Number); sprites.push({ y: y - 0.5, x, dessin: (cx, t) => (p.type === 'secret' ? A.porteSecrete(cx, p.sens, x * T, y * T, p.ouverture, zoneTheme(x, y), p.sens === 'h' && car(x, y + 1) !== '#', t) : A.porte(cx, p.sens, idx, x * T, y * T, p.ouverture, p.salle)) }); }
 
   // ---------- État du personnage ----------
   const joueur = { x: plan.depart[0], y: plan.depart[1], dx: 0, dy: 0, t: 1, dir: 'haut', chemin: [], puis: null, marche: 0 };
@@ -172,6 +185,11 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     joueur.chemin = route; joueur.puis = puis || null;
   }
 
+  function verrouillee(p) {
+    if (p.type === 'secret') { enigme(p); return; }
+    if (!combat.porteVerrouillee(p)) refus(combat.raisonPorte(p));
+  }
+
   function voir(o, retour) {
     if (combat.etatObjet(o) !== 'libre') { refus(combat.raisonVerrou(o)); return; }
     ouvrirObjet(o, retour);
@@ -180,7 +198,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   function interagir() {
     const [fx, fy] = devant();
     const p = porteEn(fx, fy);
-    if (p && p.verrou) { if (!combat.porteVerrouillee(p)) refus(combat.raisonPorte(p)); return true; }
+    if (p && p.verrou) { verrouillee(p); return true; }
     if (p && !p.ouvert) { ouvrirPorte(p); return true; }
     if (proche) { voir(proche); return true; }
     return false;
@@ -229,7 +247,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     if (p.verrou) {
       // une porte du temps verrouillée : on s'en approche, et le combat se lance
       const [cx, cy] = p.cases[0], [ex, ey] = p.entree;
-      allerEn(2 * cx - ex, 2 * cy - ey, () => { joueur.dir = p.sens === 'h' ? (ey < cy ? 'haut' : 'bas') : (ex < cx ? 'gauche' : 'droite'); if (!combat.porteVerrouillee(p)) refus(combat.raisonPorte(p)); });
+      allerEn(2 * cx - ex, 2 * cy - ey, () => { joueur.dir = p.sens === 'h' ? (ey < cy ? 'haut' : 'bas') : (ex < cx ? 'gauche' : 'droite'); verrouillee(p); });
       return;
     }
     ouvrirPorte(p);
@@ -252,6 +270,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
       else allerA(o.id, { puis: (x) => voir(x, b) });
     });
     b.addEventListener('focus', () => { cible = [o.x, o.y]; });
+    if (o.zone && o.zone.startsWith('secret')) b.hidden = true;
     boutons.set(o.id, b); monde.append(b);
   }
   for (const p of plan.portes) {
@@ -261,8 +280,9 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     b.style.setProperty('--x', x); b.style.setProperty('--y', y);
     b.style.setProperty('--l', p.sens === 'h' ? 2 : 1); b.style.setProperty('--h', p.sens === 'h' ? 1 : 2);
     const s = salles.find((x) => x.id === p.salle);
-    const per = s.periodes[plan.zones[p.vers].periode - 1].titre;
-    b.setAttribute('aria-label', p.type === 'boss' ? `Porte de l’aile ${s.titre} : entrer` : `Porte du temps de l’aile ${s.titre}, vers ${per}`);
+    if (p.type === 'secret') b.setAttribute('aria-label', 'Mur fissuré : une énigme y est gravée');
+    else if (p.type === 'entree') b.setAttribute('aria-label', `Porte de l’aile ${s.titre} : entrer`);
+    else b.setAttribute('aria-label', `Porte du temps de l’aile ${s.titre}, vers ${s.periodes[plan.zones[p.vers].periode - 1].titre}`);
     b.addEventListener('click', () => allerVersPorte(p));
     b.addEventListener('focus', () => { cible = [x, y]; });
     monde.append(b);
@@ -361,6 +381,11 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     ctx.globalAlpha = mouvementReduit() ? 0.9 : 0.8 + Math.sin(t / 700) * 0.2;
     ctx.drawImage(halo, cx, cy, vx, vy, 0, 0, vx, vy);
     ctx.restore();
+    for (const { p, tuiles } of Object.values(caches)) {
+      if (p.ouverture >= 1) continue;
+      ctx.fillStyle = '#0b0a14';
+      for (const [x, y] of tuiles) ctx.fillRect(x * T - cx, y * T - cy, T, T);
+    }
     combat.dessinerApres(ctx, t, cx, cy);
     // bulle d'aide au-dessus de l'œuvre proche
     if (proche && combat.etatObjet(proche) === 'libre' && joueur.t >= 1 && !joueur.chemin.length) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
@@ -384,11 +409,17 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   let mini = null, miniFond = null;
   function miniCarte(cv) {
     mini = cv; mini.width = W * 2; mini.height = H * 2;
+    fondMini();
+  }
+  function fondMini() {
+    if (!mini) return;
     miniFond = document.createElement('canvas'); miniFond.width = mini.width; miniFond.height = mini.height;
     const m = miniFond.getContext('2d');
-    const coul = { hall: '#c9a66b', espace: '#3b5dc9', sante: '#2f8a8f', climat: '#38b764', numerique: '#7a3a8a' };
+    const cachees = new Set();
+    for (const { p, tuiles } of Object.values(caches)) if (p.verrou) for (const [x, y] of tuiles) cachees.add(`${x},${y}`);
+    const coul = { secret: '#ffcd75', hall: '#c9a66b', espace: '#3b5dc9', sante: '#2f8a8f', climat: '#38b764', numerique: '#7a3a8a' };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const c = car(x, y); if (c === ' ') continue;
+      const c = car(x, y); if (c === ' ' || cachees.has(`${x},${y}`)) continue;
       m.fillStyle = c === '#' ? '#0e0c18' : c === 'D' ? '#ffcd75' : objets.has(`${x},${y}`) ? '#f4f4f4' : coul[zoneTheme(x, y)];
       m.fillRect(x * 2, y * 2, 2, 2);
     }
@@ -410,10 +441,17 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   majProche();
   requestAnimationFrame(boucle);
 
+  function revelerSecret(id) {
+    const p = plan.portes.find((x) => x.id === id);
+    p.verrou = false; p.ouvert = true;
+    for (const o of objets.values()) if (o.zone === p.vers) boutons.get(o.id).hidden = false;
+    fondMini();
+  }
+
   return {
-    allerA, miniCarte, parId, boutons,
+    allerA, miniCarte, parId, boutons, revelerSecret,
     teleporter(salleId) {
-      const p = plan.portes.find((x) => x.salle === salleId && x.type === 'boss');
+      const p = plan.portes.find((x) => x.salle === salleId && x.type === 'entree');
       if (!p) return;
       p.ouvert = true; p.ouverture = 1;
       joueur.x = p.entree[0]; joueur.y = p.entree[1]; joueur.t = 1;

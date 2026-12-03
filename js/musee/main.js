@@ -4,19 +4,21 @@ import { ouvrirZoom, zoomOuvert } from '../ui/zoom.js';
 import { annoncer } from '../ui/annonce.js';
 import { chargerVisite } from '../ui/visite.js';
 import { creerCombat } from './combat.js';
+import { poserEnigme, enigmeOuverte } from '../ui/enigme.js';
 
 const json = (u) => fetch(u).then((r) => r.json());
 const chargerImage = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(i); i.src = src; });
 
 async function demarrer() {
   const [plan, index] = await Promise.all([json('data/carte.json'), json('rooms/index.json')]);
-  const salles = await Promise.all(index.map((s) => json(`rooms/${s.id}.json`)));
+  const salles = await Promise.all([...index.map((s) => json(`rooms/${s.id}.json`)), json('rooms/secrets.json')]);
   const images = new Map();
   await Promise.all(salles.flatMap((s) => s.objets.map(async (o) => images.set(o.id, await chargerImage(o.image)))));
   await document.fonts.load('8px "Press Start 2P"').catch(() => {});
   const titres = { hall: { titre: 'Hall d’accueil', intro: 'Quatre portes, quatre ailes. Chaque aile remonte le temps, de 2006 à 2046.', couleur: '#c9a66b' } };
   for (const [id, z] of Object.entries(plan.zones)) {
     if (id === 'hall') continue;
+    if (z.theme === 'secret') { titres[id] = { titre: z.nom, intro: 'Vous avez trouvé une salle secrète !', couleur: '#ffcd75' }; continue; }
     const s = salles.find((x) => x.id === z.theme);
     const per = s.periodes[z.periode - 1].titre;
     titres[id] = { titre: `${s.titre} · ${per}`, intro: z.periode === 1 ? s.intro : z.periode === 3 ? 'Souvenirs du futur : ces réussites n’ont pas encore eu lieu.' : `Les réussites de ${per}.`, couleur: s.couleur };
@@ -44,6 +46,8 @@ async function demarrer() {
       progres.textContent = actif ? `Ailes libérées : ${ns}/4 · Portes du temps ouvertes : ${np}/8` : 'Visite libre : tout le musée est ouvert.';
     },
   });
+  let secrets = [];
+  try { secrets = JSON.parse(localStorage.getItem('musee-secrets-v1')) || []; } catch { /* rien */ }
   let modeSauve = 'normal';
   try { modeSauve = localStorage.getItem('musee-mode') || 'normal'; } catch { /* rien */ }
   choixMode.value = modeSauve;
@@ -53,7 +57,19 @@ async function demarrer() {
     canvas: document.getElementById('jeu'),
     monde: document.getElementById('monde'),
     plan, salles, images,
-    bloque: zoomOuvert,
+    bloque: () => zoomOuvert() || enigmeOuverte(),
+    secretsOuverts: secrets,
+    enigme: (p) => {
+      annoncer('Un mur fissuré : une énigme y est gravée.');
+      poserEnigme(p.enigme, () => {
+        secrets.push(p.id);
+        try { localStorage.setItem('musee-secrets-v1', JSON.stringify(secrets)); } catch { /* rien */ }
+        musee.revelerSecret(p.id);
+        const z = plan.zones[p.vers];
+        banniere('Passage secret !', `${z.nom} s’ouvre devant vous.`);
+        annoncer(`Bonne réponse ! Le mur s’effondre : ${z.nom} est ouvert.`);
+      });
+    },
     combat,
     refus: (texte) => { banniere('Pas encore…', texte); annoncer(texte); },
     ouvrirObjet: (o, retour) => ouvrirZoom(o, { retourFocus: retour || musee?.boutons.get(o.id) }),
@@ -70,11 +86,11 @@ async function demarrer() {
   combat.changerMode(modeSauve);
   choixMode.addEventListener('change', () => { combat.changerMode(choixMode.value); annoncer(choixMode.selectedOptions[0].textContent); });
   btnAttaque.addEventListener('click', () => combat.attaque());
-  document.getElementById('btn-reset').addEventListener('click', () => { combat.reinitialiser(); banniere('Nouvelle aventure', 'Les ailes et les portes du temps sont de nouveau verrouillées.'); });
+  document.getElementById('btn-reset').addEventListener('click', () => { combat.reinitialiser(); try { localStorage.removeItem('musee-secrets-v1'); } catch { /* rien */ } setTimeout(() => location.reload(), 1200); banniere('Nouvelle aventure', 'Les ailes et les portes du temps sont de nouveau verrouillées.'); });
 
   // Liste des œuvres (alternative textuelle)
   const ul = document.getElementById('liste-objets');
-  for (const s of salles) {
+  for (const s of salles.filter((x) => x.id !== 'secrets')) {
     const li = document.createElement('li');
     li.innerHTML = `<strong></strong><ul></ul>`;
     li.querySelector('strong').textContent = s.titre;

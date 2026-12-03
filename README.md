@@ -13,7 +13,7 @@ Un musée en pixel art, vu du dessus, des réussites de l'Humanité entre 2006 e
 - Visite guidée depuis le hall, liste complète sur « Toutes les œuvres ».
 
 ## Aventure
-Chaque aile remonte le temps en trois salles : 2006-2020, 2021-2030, 2031-2046 (souvenirs du futur), 37 œuvres au total. En mode Aventure, l’entrée de chaque aile est gardée par un boss (L’Astéroïde Titan, Le Super-Virus, Le Smog Géant, Le Grand Bug) qui couvre le sol de cases rouges avec des zones sûres, puis s’étourdit : c’est le moment de frapper (Espace ou X, bouton ⚔ sur mobile). Pour franchir une porte du temps, on lance un combat : les œuvres de la salle se réveillent et attaquent, il faut toutes les battre. Modes : Aventure, Aventure facile, Visite libre sans combat. La progression reste dans le navigateur (`localStorage`).
+Chaque aile remonte le temps en trois salles : 2006-2020, 2021-2030, 2031-2046 (souvenirs du futur), 37 œuvres au total, plus 8 dans quatre cabinets secrets. En mode Aventure, la dernière salle de chaque aile (2031-2046) est gardée par un boss (L’Astéroïde Titan, Le Super-Virus, Le Smog Géant, Le Grand Bug) qui couvre le sol de cases rouges avec des zones sûres, puis s’étourdit : c’est le moment de frapper (Espace ou X, bouton ⚔ sur mobile). Pour franchir une porte du temps, on lance un combat : les œuvres de la salle se réveillent et attaquent, il faut toutes les battre. Dans les coins du plan, quatre cabinets secrets se cachent derrière un mur fissuré : on l’ouvre en répondant à une énigme dont la réponse est sur le cartel d’une œuvre voisine. Modes : Aventure, Aventure facile, Visite libre sans combat. La progression reste dans le navigateur (`localStorage`).
 
 ## Lancer en local
 Aucune installation ni compilation : HTML, CSS et JavaScript natifs.

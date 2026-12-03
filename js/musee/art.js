@@ -7,6 +7,7 @@ export const THEMES = {
   espace: { sol: ['#1b2045', '#171b3b'], veine: '#26306a', face: '#2f2a63', faceOmbre: '#211d48', haut: '#0f0d24', liseré: '#41a6f6', lumiere: 'rgba(115,200,255,', ambiance: 'rgba(5,5,35,0.50)' },
   sante: { sol: ['#eef7f4', '#dcefea'], veine: '#bfdcd5', face: '#2f8a8f', faceOmbre: '#1f6468', haut: '#173c44', liseré: '#f4f4f4', lumiere: 'rgba(200,255,245,', ambiance: 'rgba(0,30,40,0.22)' },
   climat: { sol: ['#9a6a3c', '#8b5e33'], veine: '#74491f', face: '#3f8f4f', faceOmbre: '#2c6a3a', haut: '#1d3a24', liseré: '#a7f070', lumiere: 'rgba(255,235,170,', ambiance: 'rgba(20,30,0,0.28)' },
+  secret: { sol: ['#3a1f3f', '#341b39'], veine: '#ffcd75', face: '#5d3a1a', faceOmbre: '#3d2510', haut: '#1d1020', liseré: '#ffcd75', lumiere: 'rgba(255,205,117,', ambiance: 'rgba(25,5,25,0.40)' },
   numerique: { sol: ['#1f1b30', '#1a1729'], veine: '#3a2d5c', face: '#4b2456', faceOmbre: '#341940', haut: '#140d1c', liseré: '#73eff7', lumiere: 'rgba(160,120,255,', ambiance: 'rgba(15,0,30,0.48)' },
 };
 
@@ -50,6 +51,11 @@ export function sol(c, zone, x, y, px, py) {
       r(c, px, py + i * 4 + 3, T, 1, t.veine);
       r(c, px + ((dec + i * 5 + (alea(x, y, i) * 8 | 0)) % 16), py + i * 4, 1, 3, t.veine);
     }
+  } else if (zone === 'secret') {
+    r(c, px, py, T, T, a ? t.sol[0] : t.sol[1]);
+    // tapis de velours à motifs dorés
+    if ((x + y) % 4 === 0) { r(c, px + 7, py + 4, 2, 8, '#8a6a2a'); r(c, px + 4, py + 7, 8, 2, '#8a6a2a'); r(c, px + 7, py + 7, 2, 2, t.veine); }
+    r(c, px, py + 15, T, 1, 'rgba(0,0,0,0.25)');
   } else if (zone === 'numerique') {
     r(c, px, py, T, T, a ? t.sol[0] : t.sol[1]);
     r(c, px, py, T, 1, '#2a2340'); r(c, px, py, 1, T, '#2a2340');
@@ -256,5 +262,26 @@ export function voile(c, px, py, etat, temps) {
   } else {
     const b = Math.floor(temps / 250) % 2;
     r(c, px + 7, y + 4 + b, 2, 5, '#ffcd75'); r(c, px + 7, y + 10 + b, 2, 2, '#ffcd75');
+  }
+}
+
+// Passage secret : un mur fissuré qui s'effondre quand l'énigme est résolue
+export function porteSecrete(c, sens, px, py, ouverture, theme, face, temps) {
+  const t = THEMES[theme];
+  if (ouverture >= 1) {
+    r(c, px, py, T, T, '#120a14');
+    r(c, px, py, T, 2, '#ffcd75'); if (sens === 'v') { r(c, px, py, 2, T, '#ffcd75'); r(c, px + 14, py, 2, T, '#ffcd75'); }
+    return;
+  }
+  if (face) mur(c, theme, true, px, py, 0, 1); else { r(c, px, py, T, T, t.haut); r(c, px, py, T, 1, 'rgba(255,255,255,0.06)'); }
+  // fissure
+  const k = '#0b0612';
+  r(c, px + 7, py + 3, 1, 3, k); r(c, px + 8, py + 6, 1, 2, k); r(c, px + 6, py + 8, 2, 1, k); r(c, px + 6, py + 9, 1, 3, k); r(c, px + 7, py + 12, 1, 2, k); r(c, px + 9, py + 8, 2, 1, k);
+  // glyphe qui luit doucement
+  const a = 0.35 + 0.35 * Math.sin(temps / 500);
+  c.fillStyle = `rgba(255,205,117,${a})`; c.fillRect(px + 10, py + 4, 2, 2); c.fillRect(px + 11, py + 6, 1, 1); c.fillRect(px + 10, py + 7, 2, 1);
+  if (ouverture > 0) { // éboulement
+    const n = Math.floor(ouverture * 8);
+    for (let i = 0; i < n; i++) r(c, px + ((i * 37) % 14), py + 2 + ((i * 53) % 12) + ouverture * 4, 3, 3, '#120a14');
   }
 }

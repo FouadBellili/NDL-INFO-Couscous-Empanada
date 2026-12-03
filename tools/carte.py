@@ -37,9 +37,20 @@ for i in range(3):
     x0e = HX1 + 14 * i; x1e = x0e + 14
     salle(f'climat-{n}', x0e, HY0, x1e, HY1, 'climat', n)
 
+# Salles secrètes dans les coins (murs partagés avec les ailes)
+SECRETS = {
+    'secret-no': ([30, 24, 42, 33], 'Cabinet des collectifs passionnés'),
+    'secret-ne': ([59, 24, 71, 33], 'Cabinet des hasards heureux'),
+    'secret-so': ([30, 46, 42, 55], 'Cabinet des jeunes inventeurs'),
+    'secret-se': ([59, 46, 71, 55], 'Cabinet du voyage dans le temps'),
+}
+for id, ((x0, y0, x1, y1), nom) in SECRETS.items():
+    salle(id, x0, y0, x1, y1, 'secret', 0)
+    zones[id]['nom'] = nom
+
 for i in range(3):
     n = i + 1
-    typ = 'boss' if n == 1 else 'temps'
+    typ = 'entree' if n == 1 else 'temps'
     de = lambda t: 'hall' if n == 1 else f'{t}-{n - 1}'
     y = HY0 - 11 * i
     porte(f'porte-espace-{n}', 'espace', typ, 'h', [[50, y], [51, y]], [50, y - 2], de('espace'), f'espace-{n}')
@@ -49,6 +60,29 @@ for i in range(3):
     porte(f'porte-sante-{n}', 'sante', typ, 'v', [[x, 39], [x, 40]], [x - 2, 39], de('sante'), f'sante-{n}')
     x = HX1 + 14 * i
     porte(f'porte-climat-{n}', 'climat', typ, 'v', [[x, 39], [x, 40]], [x + 2, 39], de('climat'), f'climat-{n}')
+
+ENIGMES = [
+    ('porte-secret-no', 'secret-no', 'h', [[35, 33]], [35, 31], 'sante-1',
+     'Une phrase est gravée dans le mur : « Elles ont découvert les ciseaux qui coupent l’ADN. Qui sont-elles ? »',
+     ['Katalin Karikó et Drew Weissman', 'Emmanuelle Charpentier et Jennifer Doudna', 'Demis Hassabis et John Jumper'], 1,
+     'Indice : regardez la fiche des ciseaux génétiques CRISPR, dans cette salle.'),
+    ('porte-secret-ne', 'secret-ne', 'v', [[59, 27]], [61, 27], 'espace-1',
+     'Une phrase est gravée dans le mur : « En quelle année a-t-on vu pour la première fois l’ombre d’un trou noir ? »',
+     ['2015', '2019', '2021'], 1,
+     'Indice : une œuvre de cette salle montre un anneau orange autour d’un cercle noir.'),
+    ('porte-secret-so', 'secret-so', 'v', [[42, 51]], [40, 51], 'numerique-1',
+     'Une phrase est gravée dans le mur : « Je suis grand comme une carte de crédit. Combien coûtais-je à ma sortie ? »',
+     ['Environ 35 dollars', 'Environ 350 dollars', 'Environ 3 500 dollars'], 0,
+     'Indice : regardez la fiche du Raspberry Pi, dans cette salle.'),
+    ('porte-secret-se', 'secret-se', 'h', [[65, 46]], [65, 48], 'climat-1',
+     'Une phrase est gravée dans le mur : « Combien de pays étaient réunis à la COP21 pour l’Accord de Paris ? »',
+     ['27', '195', '50'], 1,
+     'Indice : regardez la fiche de l’Accord de Paris, dans cette salle.'),
+]
+for id, vers, sens, cases, entree, de, q, choix, bonne, indice in ENIGMES:
+    portes.append({"id": id, "salle": "secrets", "type": "secret", "sens": sens, "cases": cases, "entree": entree, "de": de, "vers": vers,
+                   "enigme": {"question": q, "choix": choix, "bonne": bonne, "indice": indice}})
+    for x, y in cases: g[y][x] = 'D'
 
 def put(c, pts):
     for x, y in pts: g[y][x] = c
@@ -82,6 +116,15 @@ for sid in ('espace', 'sante', 'climat', 'numerique'):
             assert g[y][x] == '.', (sid, x, y, g[y][x])
             o['zone'] = f'{sid}-{n}'
     json.dump(d, open(f, 'w'), ensure_ascii=False, indent=2)
+
+d = json.load(open('rooms/secrets.json'))
+for zid in ('secret-no', 'secret-ne', 'secret-so', 'secret-se'):
+    x0, y0, x1, y1 = zones[zid]["rect"]
+    objs = [o for o in d['objets'] if o['zone_secrete'] == zid]
+    for o, (x, y) in zip(objs, [(x0 + 3, y0 + 3), (x1 - 3, y0 + 3)]):
+        o['x'], o['y'], o['zone'], o['periode'] = x, y, zid, 0
+        assert g[y][x] == '.', (zid, x, y, g[y][x])
+json.dump(d, open('rooms/secrets.json', 'w'), ensure_ascii=False, indent=2)
 
 json.dump({
     "largeur": W, "hauteur": H,

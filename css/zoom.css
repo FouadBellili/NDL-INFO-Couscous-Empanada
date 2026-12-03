@@ -17,3 +17,13 @@
   background: var(--couleur-accent); color: var(--couleur-fond); border: 3px solid #000;
 }
 @media (max-width: 40rem) { .zoom-contenu { grid-template-columns: 1fr; } .zoom-image { max-width: 12rem; } }
+.enigme { width: min(38rem, 94vw); border-top: 10px solid var(--couleur-accent); }
+.enigme-contenu { padding: 1.5rem; }
+.enigme h2 { margin: 0 2.5rem 1rem 0; color: var(--couleur-accent); }
+.enigme .question { font-size: 1.15rem; font-style: italic; }
+.enigme .choix { display: flex; flex-direction: column; gap: 0.7rem; margin: 1.2rem 0; }
+.enigme .choix .bouton { text-align: left; font-size: 0.65rem; }
+.enigme .choix .bouton:disabled { opacity: 0.45; text-decoration: line-through; cursor: not-allowed; }
+.enigme .retour { min-height: 1.6em; color: var(--couleur-imagine); font-weight: 700; }
+.secoue { animation: secouer 0.35s; }
+@keyframes secouer { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
