@@ -13,7 +13,7 @@ Spec complète : [docs/superpowers/specs/2026-12-03-musee-des-reussites-design.m
 | `salle.html` | `oeuvres.html` | `index.html` (hall d'accueil) |
 | `js/engine/` (tout le dossier) | `js/ui/` (tout le dossier) | `css/base.css` (palette, polices, variables) |
 | `css/salle.css` | `css/zoom.css`, `css/oeuvres.css` | `css/hall.css`, `css/pages.css` |
-| `rooms/index.json` (liste des salles) | `data/visite.json` (parcours guidé) | `mentions-legales.html`, `confidentialite.html`, `credits.html` |
+| `rooms/index.json` (liste des salles) | `js/ui/visite.js` (parcours guidé, calculé) | `mentions-legales.html`, `confidentialite.html`, `credits.html` |
 | `rooms/espace.json` + `assets/espace/` | `rooms/sante.json` + `assets/sante/` | `rooms/climat.json` + `assets/climat/` |
 | `assets/perso/` (sprites du personnage) | | `assets/brand/`, `assets/fonts/`, `assets/tiles/` (sols, murs) |
 | | | `README.md`, `LICENSE`, `CREDITS.md`, réglages GitHub Pages |
@@ -63,10 +63,8 @@ Spec complète : [docs/superpowers/specs/2026-12-03-musee-des-reussites-design.m
 [ { "id": "espace", "titre": "Espace" }, { "id": "sante", "titre": "Santé et vivant" }, { "id": "climat", "titre": "Climat et planète" } ]
 ```
 
-### `data/visite.json`
-```json
-[ { "salle": "climat", "objet": "solaire" }, { "salle": "sante", "objet": "arnm" } ]
-```
+### Parcours de la visite
+Calculé par `construireParcours(salles, depart)` dans `js/ui/visite.js` : toutes les œuvres publiques, aile par aile, période par période.
 
 ### Interfaces JS (modules ES)
 - **Ali fournit** `js/ui/zoom.js` : `export function ouvrirZoom(objet)` ouvre le `<dialog>` avec image et cartel ; rend le focus à l'élément actif à la fermeture.
@@ -96,7 +94,7 @@ En attendant le vrai module d'un autre, chacun peut écrire un faux minuscule **
 - [ ] `js/ui/annonce.js` : zone `aria-live="polite"`.
 - [ ] Bouton « Lire à voix haute » dans le cartel (`speechSynthesis`, voix française).
 - [ ] `oeuvres.html` : toutes les œuvres de toutes les salles (via `rooms/index.json`) en liste HTML, filtres par salle et tri par année ; chaque œuvre ouvre le même zoom.
-- [ ] Visite guidée : `data/visite.json` + bouton « Suivant » qui enchaîne salle → objet → zoom (utilise `allerA`).
+- [ ] Visite guidée : parcours calculé sur toutes les œuvres (`js/ui/visite.js`) + bouton « Suivant » qui enchaîne salle → objet → zoom (utilise `allerA`).
 - [ ] Passe accessibilité finale : clavier seul, lecteur d'écran (NVDA ou VoiceOver), contrastes, `lang="fr"`. Livrable du défi expérience utilisateur.
 - [ ] Salle **Santé et vivant** : carte + 5 objets minimum.
 - **Jalon 21h30** : le zoom s'ouvre et se ferme correctement avec des données factices.

@@ -2,7 +2,7 @@
 import { creerMusee } from './moteur.js';
 import { ouvrirZoom, zoomOuvert } from '../ui/zoom.js';
 import { annoncer } from '../ui/annonce.js';
-import { chargerVisite } from '../ui/visite.js';
+import { construireParcours } from '../ui/visite.js';
 import { creerCombat } from './combat.js';
 import { poserEnigme, enigmeOuverte } from '../ui/enigme.js';
 
@@ -111,7 +111,7 @@ async function demarrer() {
   }
 
   // Visite guidée
-  const parcours = await chargerVisite();
+  const parcours = construireParcours(salles, plan.depart);
   const etape = (n) => {
     const pas = parcours[n];
     if (!pas) { annoncer('Fin de la visite guidée. Merci !'); location.href = 'index.html#fin-visite'; return; }

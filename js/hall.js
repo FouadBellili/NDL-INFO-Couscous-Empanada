@@ -1,5 +1,4 @@
 // Hall d'accueil : portes vers les salles et départ de la visite guidée.
-import { chargerVisite, urlEtape } from './ui/visite.js';
 
 async function demarrer() {
   const index = await (await fetch('rooms/index.json')).json();
@@ -18,8 +17,6 @@ async function demarrer() {
     </a>`;
     ul.append(li);
   });
-  const visite = await chargerVisite();
-  document.getElementById('lien-visite').href = urlEtape(visite, 0);
   if (location.hash === '#fin-visite') {
     const fin = document.getElementById('fin-visite');
     fin.hidden = false;
