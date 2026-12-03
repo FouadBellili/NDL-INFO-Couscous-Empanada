@@ -283,7 +283,8 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   ecran.addEventListener('scroll', () => { ecran.scrollTop = 0; ecran.scrollLeft = 0; });
 
   function positionJoueur() {
-    const e = joueur.t >= 1 ? 0 : 1 - joueur.t;
+    // mouvement réduit : pas de glissement entre les cases, mais le même rythme de marche
+    const e = joueur.t >= 1 || mouvementReduit() ? 0 : 1 - joueur.t;
     return [(joueur.x + joueur.dx * e) * T, (joueur.y + joueur.dy * e) * T];
   }
   function centrer(net) {
@@ -305,7 +306,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     }
     combat.maj(dt);
     // déplacement
-    const vitesse = joueur.chemin.length > 6 ? 525 : 750; // 20 % de la vitesse d’origine
+    const vitesse = joueur.chemin.length > 6 ? 220 : 300;
     if (joueur.t < 1) { joueur.t = Math.min(1, joueur.t + dt / vitesse); joueur.marche += dt; if (joueur.t >= 1) majProche(); }
     if (joueur.t >= 1) {
       if (joueur.chemin.length) {
@@ -320,7 +321,6 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
       else if (tenues.length) essayerPas(tenues[tenues.length - 1]);
       else joueur.marche = 0;
     }
-    if (mouvementReduit()) joueur.t = 1;
     centrer(false);
     dessiner(t);
     requestAnimationFrame(boucle);
@@ -346,7 +346,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const [jx, jy] = positionJoueur();
     const liste = sprites.filter((s) => s.x * T > cx - 48 && s.x * T < cx + vx + 48 && s.y * T > cy - 48 && s.y * T < cy + vy + 48);
     liste.push(...combat.sprites(t));
-    if (!combat.clignote()) liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 280) + 1 : 0, Math.round(jx), Math.round(jy)) });
+    if (!combat.clignote()) liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 170) + 1 : 0, Math.round(jx), Math.round(jy)) });
     liste.sort((a, b) => a.y - b.y);
     for (const s of liste) s.dessin(ctx, t);
     ctx.restore();
