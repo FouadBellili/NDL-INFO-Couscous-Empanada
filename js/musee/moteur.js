@@ -305,7 +305,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     }
     combat.maj(dt);
     // déplacement
-    const vitesse = joueur.chemin.length > 6 ? 260 : 340;
+    const vitesse = joueur.chemin.length > 6 ? 525 : 750; // 20 % de la vitesse d’origine
     if (joueur.t < 1) { joueur.t = Math.min(1, joueur.t + dt / vitesse); joueur.marche += dt; if (joueur.t >= 1) majProche(); }
     if (joueur.t >= 1) {
       if (joueur.chemin.length) {
@@ -346,7 +346,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const [jx, jy] = positionJoueur();
     const liste = sprites.filter((s) => s.x * T > cx - 48 && s.x * T < cx + vx + 48 && s.y * T > cy - 48 && s.y * T < cy + vy + 48);
     liste.push(...combat.sprites(t));
-    if (!combat.clignote()) liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 190) + 1 : 0, Math.round(jx), Math.round(jy)) });
+    if (!combat.clignote()) liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 280) + 1 : 0, Math.round(jx), Math.round(jy)) });
     liste.sort((a, b) => a.y - b.y);
     for (const s of liste) s.dessin(ctx, t);
     ctx.restore();

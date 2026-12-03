@@ -2,8 +2,8 @@
 import { T } from './art.js';
 
 export const MODES = {
-  normal: { coeurs: 5, alerte: 1300, etourdi: 2300, bossPV: 8, gardienPV: 3, vitesse: 2.3 },
-  facile: { coeurs: 8, alerte: 2000, etourdi: 3300, bossPV: 5, gardienPV: 2, vitesse: 1.5 },
+  normal: { coeurs: 5, alerte: 2200, etourdi: 3200, bossPV: 8, gardienPV: 3, vitesse: 0.9 },
+  facile: { coeurs: 8, alerte: 3000, etourdi: 4200, bossPV: 5, gardienPV: 2, vitesse: 0.6 },
   libre: null,
 };
 const BOSS = {
