@@ -3,6 +3,7 @@ import { creerMusee } from './moteur.js';
 import { ouvrirZoom, zoomOuvert } from '../ui/zoom.js';
 import { annoncer } from '../ui/annonce.js';
 import { chargerVisite } from '../ui/visite.js';
+import { creerCombat } from './combat.js';
 
 const json = (u) => fetch(u).then((r) => r.json());
 const chargerImage = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(i); i.src = src; });
@@ -19,26 +20,52 @@ async function demarrer() {
   const lieu = document.getElementById('lieu');
   const bandeau = document.getElementById('bandeau');
   let minuteur;
+  const banniere = (titre, texte) => {
+    bandeau.querySelector('strong').textContent = titre;
+    bandeau.querySelector('span').textContent = texte;
+    bandeau.classList.remove('visible'); void bandeau.offsetWidth; bandeau.classList.add('visible');
+    clearTimeout(minuteur); minuteur = setTimeout(() => bandeau.classList.remove('visible'), 3600);
+  };
+  const barre = document.getElementById('boss');
+  const choixMode = document.getElementById('mode');
+  const btnAttaque = document.getElementById('btn-attaque');
+  const progres = document.getElementById('progres');
+  const combat = creerCombat({
+    annoncer, banniere,
+    hud: ({ actif, boss, salles: ns, objets: no }) => {
+      barre.hidden = !boss;
+      if (boss) { barre.querySelector('strong').textContent = boss.nom; barre.querySelector('i').style.width = `${(boss.pv / boss.max) * 100}%`; }
+      btnAttaque.hidden = !actif;
+      progres.textContent = actif ? `Salles libérées : ${ns}/4 · Œuvres débloquées : ${no}/24` : 'Visite libre : tout le musée est ouvert.';
+    },
+  });
+  let modeSauve = 'normal';
+  try { modeSauve = localStorage.getItem('musee-mode') || 'normal'; } catch { /* rien */ }
+  choixMode.value = modeSauve;
+  combat.changerMode = ((f) => (m) => { f(m); try { localStorage.setItem('musee-mode', m); } catch { /* rien */ } })(combat.changerMode);
   const musee = creerMusee({
     ecran: document.getElementById('ecran'),
     canvas: document.getElementById('jeu'),
     monde: document.getElementById('monde'),
     plan, salles, images,
     bloque: zoomOuvert,
+    combat,
+    refus: (texte) => { banniere('Pas encore…', texte); annoncer(texte); },
     ouvrirObjet: (o, retour) => ouvrirZoom(o, { retourFocus: retour || musee?.boutons.get(o.id) }),
     surZone: (z) => {
       const s = titres[z];
       lieu.textContent = s.titre;
       document.getElementById('ecran').style.setProperty('--couleur-salle', s.couleur || '#c9a66b');
-      bandeau.querySelector('strong').textContent = s.titre;
-      bandeau.querySelector('span').textContent = s.intro;
-      bandeau.classList.remove('visible'); void bandeau.offsetWidth; bandeau.classList.add('visible');
-      clearTimeout(minuteur); minuteur = setTimeout(() => bandeau.classList.remove('visible'), 3200);
+      banniere(s.titre, s.intro);
       annoncer(`Vous entrez dans : ${s.titre}. ${s.intro}`);
     },
     surProche: (o) => { if (o) annoncer(`Devant vous : ${o.nom}. Appuyez sur Entrée pour regarder.`); },
   });
   musee.miniCarte(document.getElementById('mini'));
+  combat.changerMode(modeSauve);
+  choixMode.addEventListener('change', () => { combat.changerMode(choixMode.value); annoncer(choixMode.selectedOptions[0].textContent); });
+  btnAttaque.addEventListener('click', () => combat.attaque());
+  document.getElementById('btn-reset').addEventListener('click', () => { combat.reinitialiser(); banniere('Nouvelle aventure', 'Les salles et les œuvres sont de nouveau scellées.'); });
 
   // Liste des œuvres (alternative textuelle)
   const ul = document.getElementById('liste-objets');
@@ -51,7 +78,10 @@ async function demarrer() {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = `${o.nom} (${o.annee})${o.statut === 'imagine' ? ' – souvenir du futur' : ''}`;
-      b.addEventListener('click', () => musee.allerA(o.id, { marcher: false, puis: () => ouvrirZoom(o, { retourFocus: b }) }));
+      b.addEventListener('click', () => {
+        if (combat.etatObjet(o) !== 'libre') { const t = combat.raisonVerrou(o) + ' Ou choisissez le mode « Visite libre ».'; banniere('Pas encore…', t); annoncer(t); return; }
+        musee.allerA(o.id, { marcher: false, puis: () => ouvrirZoom(o, { retourFocus: b }) });
+      });
       l2.append(b); li.querySelector('ul').append(l2);
     }
     ul.append(li);
@@ -69,11 +99,15 @@ async function demarrer() {
       }),
     });
   };
-  document.getElementById('btn-visite').addEventListener('click', () => etape(0));
+  const lancerVisite = (n) => {
+    if (combat.actif()) { choixMode.value = 'libre'; combat.changerMode('libre'); banniere('Visite guidée', 'Les combats sont désactivés pendant la visite guidée.'); }
+    etape(n);
+  };
+  document.getElementById('btn-visite').addEventListener('click', () => lancerVisite(0));
 
   const params = new URLSearchParams(location.search);
   if (params.get('salle')) musee.teleporter(params.get('salle'));
-  if (params.has('visite')) etape(Number(params.get('visite')) || 0);
+  if (params.has('visite')) lancerVisite(Number(params.get('visite')) || 0);
   document.getElementById('chargement').hidden = true;
 }
 demarrer();

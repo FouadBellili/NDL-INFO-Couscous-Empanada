@@ -10,7 +10,7 @@ const TOUCHES = {
 };
 const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirObjet, surZone, surProche, bloque }) {
+export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirObjet, surZone, surProche, bloque, combat, refus }) {
   const W = plan.largeur, H = plan.hauteur, carte = plan.carte;
   const ctx = canvas.getContext('2d');
   const objets = new Map();       // "x,y" -> objet
@@ -77,7 +77,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   let i = 0;
   for (const o of objets.values()) {
     const dec = i++;
-    sprites.push({ y: o.y, x: o.x, dessin: (cx, t) => { A.socle(cx, o.x * T, o.y * T, o.salle.id); A.oeuvre(cx, images.get(o.id), o.x * T, o.y * T, mouvementReduit() ? 0 : t, dec); } });
+    sprites.push({ y: o.y, x: o.x, dessin: (cx, t) => { A.socle(cx, o.x * T, o.y * T, o.salle.id); const e = combat.etatObjet(o); if (e === 'libre') A.oeuvre(cx, images.get(o.id), o.x * T, o.y * T, mouvementReduit() ? 0 : t, dec); else A.voile(cx, o.x * T, o.y * T, e, t); } });
   }
   sprites.push({ y: 20, x: 22, dessin: (cx, t) => A.fontaine(cx, 22, 19, 22 * T, 19 * T, mouvementReduit() ? 0 : t) });
   for (const [k, { p, i: idx }] of portes) { const [x, y] = k.split(',').map(Number); sprites.push({ y: y - 0.5, x, dessin: (cx) => A.porte(cx, p.sens, idx, x * T, y * T, p.ouverture, p.salle) }); }
@@ -86,7 +86,8 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   const joueur = { x: plan.depart[0], y: plan.depart[1], dx: 0, dy: 0, t: 1, dir: 'haut', chemin: [], puis: null, marche: 0 };
   let zone = null, proche = null, tenues = [], camera = { x: 0, y: 0 }, cible = null, echelle = 3, vue = { l: 20, h: 12 };
 
-  const libre = (x, y) => !BLOQUANT.has(car(x, y)) && !objets.has(`${x},${y}`);
+  const libreBase = (x, y) => !BLOQUANT.has(car(x, y)) && !objets.has(`${x},${y}`);
+  const libre = (x, y) => libreBase(x, y) && !combat.bloque(x, y);
   const porteEn = (x, y) => portes.get(`${x},${y}`)?.p;
 
   function ouvrirPorte(p) {
@@ -104,7 +105,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     o = o || null;
     if (o !== proche) { proche = o; surProche(o); }
     const z = zoneDe(joueur.x, joueur.y);
-    if (z && z !== zone) { zone = z; surZone(z); }
+    if (z && z !== zone) { zone = z; surZone(z); combat.entreeZone(z); }
   }
 
   function essayerPas(dir) {
@@ -112,6 +113,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const [dx, dy] = DIRS[dir];
     const nx = joueur.x + dx, ny = joueur.y + dy;
     const p = porteEn(nx, ny);
+    if (p && p.verrou) { majProche(); return false; }
     if (p && p.ouverture < 1) { ouvrirPorte(p); majProche(); return false; }
     if (!p && !libre(nx, ny)) { majProche(); return false; }
     joueur.dx = -dx; joueur.dy = -dy; joueur.x = nx; joueur.y = ny; joueur.t = 0;
@@ -129,7 +131,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
       if (x === bx && y === by) break;
       for (const [dx, dy] of Object.values(DIRS)) {
         const nx = x + dx, ny = y + dy, k = cle(nx, ny);
-        if (prec.has(k) || !(libre(nx, ny) || porteEn(nx, ny))) continue;
+        if (prec.has(k) || !(libre(nx, ny) || (porteEn(nx, ny) && !porteEn(nx, ny).verrou))) continue;
         prec.set(k, [x, y]); file.push([nx, ny]);
       }
     }
@@ -169,11 +171,17 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     joueur.chemin = route; joueur.puis = puis || null;
   }
 
+  function voir(o, retour) {
+    if (combat.etatObjet(o) !== 'libre') { refus(combat.raisonVerrou(o)); return; }
+    ouvrirObjet(o, retour);
+  }
+
   function interagir() {
     const [fx, fy] = devant();
     const p = porteEn(fx, fy);
+    if (p && p.verrou) { refus('La porte est verrouillée tant que le boss n’est pas vaincu.'); return true; }
     if (p && !p.ouvert) { ouvrirPorte(p); return true; }
-    if (proche) { ouvrirObjet(proche); return true; }
+    if (proche) { voir(proche); return true; }
     return false;
   }
 
@@ -186,9 +194,11 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
       e.preventDefault();
       if (!tenues.includes(TOUCHES[k])) tenues.push(TOUCHES[k]);
       joueur.chemin = []; joueur.puis = null;
+      if (joueur.t >= 1 && !e.repeat) essayerPas(TOUCHES[k]);
       if (document.activeElement && document.activeElement.closest('.monde')) canvas.focus({ preventScroll: true });
       return;
     }
+    if ((k === 'x' || k === 'k' || (k === ' ' && combat.actif())) && !(e.target.closest && e.target.closest('button, a'))) { e.preventDefault(); combat.attaque(); return; }
     if ((k === 'Enter' || k === ' ') && !(e.target.closest && e.target.closest('button, a'))) {
       if (interagir()) e.preventDefault();
     }
@@ -208,13 +218,14 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const x = Math.floor(((e.clientX - b.left) / echelle + camera.x) / T);
     const y = Math.floor(((e.clientY - b.top) / echelle + camera.y) / T);
     const o = objets.get(`${x},${y}`);
-    if (o) { allerA(o.id, { puis: ouvrirObjet }); return; }
+    if (o) { allerA(o.id, { puis: (x) => voir(x) }); return; }
     const p = porteEn(x, y);
     if (p) { allerVersPorte(p); return; }
     if (libre(x, y)) allerEn(x, y);
   });
 
   function allerVersPorte(p) {
+    if (p.verrou) { refus('La porte est verrouillée tant que le boss n’est pas vaincu.'); return; }
     ouvrirPorte(p);
     const [ex, ey] = p.entree;
     const dedans = zoneDe(joueur.x, joueur.y) === p.salle;
@@ -232,8 +243,9 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     b.setAttribute('aria-label', `${o.nom}, ${o.annee}, salle ${o.salle.titre}${o.statut === 'imagine' ? ', souvenir du futur' : ''}`);
     b.title = o.nom;
     b.addEventListener('click', (e) => {
-      if (e.detail === 0) allerA(o.id, { marcher: false, puis: (x) => ouvrirObjet(x, b) });
-      else allerA(o.id, { puis: (x) => ouvrirObjet(x, b) });
+      if (combat.etatObjet(o) !== 'libre' && e.detail === 0) { refus(combat.raisonVerrou(o)); return; }
+      if (e.detail === 0) allerA(o.id, { marcher: false, puis: (x) => voir(x, b) });
+      else allerA(o.id, { puis: (x) => voir(x, b) });
     });
     b.addEventListener('focus', () => { cible = [o.x, o.y]; });
     boutons.set(o.id, b); monde.append(b);
@@ -287,7 +299,11 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   function boucle(t) {
     const dt = Math.min(64, t - avant); avant = t;
     // portes
-    for (const p of plan.portes) if (p.ouvert && p.ouverture < 1) p.ouverture = Math.min(1, p.ouverture + dt / 320);
+    for (const p of plan.portes) {
+      if (p.ouvert && p.ouverture < 1) p.ouverture = Math.min(1, p.ouverture + dt / 320);
+      if (!p.ouvert && p.ouverture > 0) p.ouverture = Math.max(0, p.ouverture - dt / 260);
+    }
+    combat.maj(dt);
     // déplacement
     const vitesse = joueur.chemin.length > 6 ? 105 : 150;
     if (joueur.t < 1) { joueur.t = Math.min(1, joueur.t + dt / vitesse); joueur.marche += dt; if (joueur.t >= 1) majProche(); }
@@ -311,7 +327,8 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   }
 
   function dessiner(t) {
-    const cx = Math.round(camera.x), cy = Math.round(camera.y);
+    const [sx, sy] = combat.decalage();
+    const cx = Math.round(camera.x) + sx, cy = Math.round(camera.y) + sy;
     const vx = canvas.width, vy = canvas.height;
     ctx.save();
     ctx.clearRect(0, 0, vx, vy);
@@ -328,7 +345,8 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     }
     const [jx, jy] = positionJoueur();
     const liste = sprites.filter((s) => s.x * T > cx - 48 && s.x * T < cx + vx + 48 && s.y * T > cy - 48 && s.y * T < cy + vy + 48);
-    liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 110) + 1 : 0, Math.round(jx), Math.round(jy)) });
+    liste.push(...combat.sprites(t));
+    if (!combat.clignote()) liste.push({ y: jy / T + 0.01, dessin: (c) => A.perso(c, joueur.dir, joueur.t < 1 || joueur.chemin.length || tenues.length ? Math.floor(joueur.marche / 110) + 1 : 0, Math.round(jx), Math.round(jy)) });
     liste.sort((a, b) => a.y - b.y);
     for (const s of liste) s.dessin(ctx, t);
     ctx.restore();
@@ -339,8 +357,9 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     ctx.globalAlpha = mouvementReduit() ? 0.9 : 0.8 + Math.sin(t / 700) * 0.2;
     ctx.drawImage(halo, cx, cy, vx, vy, 0, 0, vx, vy);
     ctx.restore();
+    combat.dessinerApres(ctx, t, cx, cy);
     // bulle d'aide au-dessus de l'œuvre proche
-    if (proche && joueur.t >= 1 && !joueur.chemin.length) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
+    if (proche && combat.etatObjet(proche) === 'libre' && joueur.t >= 1 && !joueur.chemin.length) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
     monde.style.transform = `translate(${-cx * echelle}px, ${-cy * echelle}px)`;
     dessinerMiniCarte();
   }
@@ -379,6 +398,10 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     m.fillStyle = '#ef7d57'; m.fillRect(joueur.x * 3 - 1, joueur.y * 3 - 1, 5, 5);
   }
 
+  combat.brancher({
+    plan, salles, joueur, positionJoueur, libreBase, caseDevant, zone: () => zone,
+    placer(x, y) { joueur.chemin = []; joueur.puis = null; tenues = []; joueur.x = x; joueur.y = y; joueur.t = 1; zone = zoneDe(x, y) || zone; centrer(true); majProche(); },
+  });
   redimensionner();
   majProche();
   requestAnimationFrame(boucle);

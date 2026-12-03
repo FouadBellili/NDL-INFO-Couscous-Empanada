@@ -25,6 +25,13 @@
 <div class="musee-titre">
   <h1>Le musée</h1>
   <div class="actions">
+    <label class="mode"><span>Mode</span>
+      <select id="mode">
+        <option value="normal">Aventure : combats</option>
+        <option value="facile">Aventure facile</option>
+        <option value="libre">Visite libre, sans combat</option>
+      </select>
+    </label>
     <button class="bouton" type="button" id="btn-visite">▶ Visite guidée</button>
     <a class="bouton secondaire" href="oeuvres.html">Toutes les œuvres</a>
   </div>
@@ -37,16 +44,25 @@
     <div class="lieu" id="lieu">Hall d’accueil</div>
     <canvas id="mini"></canvas>
     <div class="bandeau" id="bandeau"><strong></strong><span></span></div>
+    <div class="boss" id="boss" hidden><strong></strong><b><i></i></b></div>
   </div>
+  <button class="btn-attaque" type="button" id="btn-attaque" aria-label="Attaquer">⚔</button>
   <div class="chargement" id="chargement">Ouverture du musée…</div>
 </div>
 </div>
 <p class="commandes" id="commandes">
   <span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> marcher</span>
   <span><kbd>Entrée</kbd> ouvrir une porte, regarder une œuvre</span>
+  <span><kbd>Espace</kbd> ou <kbd>X</kbd> attaquer</span>
   <span><kbd>Tab</kbd> aller d’œuvre en œuvre</span>
   <span>Souris ou doigt : touchez le sol, une porte ou une œuvre</span>
 </p>
+<p class="progres"><span id="progres"></span> <button type="button" class="lien" id="btn-reset">Recommencer l’aventure</button></p>
+<details class="regles">
+  <summary>Comment débloquer le musée ?</summary>
+  <p>En mode Aventure, chaque salle est gardée par un <strong>boss</strong> qui se place au centre. Il couvre le sol de cases rouges : placez-vous sur une case sans rouge avant l’impact. Après son attaque, il est <strong>étourdi</strong> quelques secondes : approchez-vous et frappez (Espace ou X). Une fois la salle libérée, chaque œuvre reste protégée par un <strong>petit gardien</strong> : battez-le pour découvrir l’œuvre.</p>
+  <p>Vous préférez visiter tranquillement ? Choisissez « Visite libre, sans combat » : tout le musée est ouvert. Le mode « Aventure facile » donne plus de cœurs et plus de temps pour esquiver. Votre progression est gardée sur cet appareil uniquement.</p>
+</details>
 <details class="liste-salle">
   <summary>Liste de toutes les œuvres, salle par salle</summary>
   <ul id="liste-objets"></ul>

@@ -242,3 +242,19 @@ export function perso(c, dir, image, px, py) {
   }
   c.restore();
 }
+
+// Œuvre encore voilée : scellée (salle non libérée) ou gardée (gardien à battre)
+export function voile(c, px, py, etat, temps) {
+  const y = py - 7;
+  r(c, px + 1, y + 1, 14, 15, '#1a1c2c');
+  r(c, px + 2, y + 1, 12, 14, etat === 'scelle' ? '#5d275d' : '#29366f');
+  r(c, px + 2, y + 1, 12, 2, etat === 'scelle' ? '#7a3a8a' : '#3b5dc9');
+  for (let i = 0; i < 3; i++) r(c, px + 4 + i * 4, y + 4, 1, 10, 'rgba(0,0,0,0.25)');
+  if (etat === 'scelle') {
+    r(c, px + 6, y + 5, 4, 3, '#1a1c2c'); r(c, px + 7, y + 6, 2, 2, '#5d275d');
+    r(c, px + 5, y + 8, 6, 5, '#ffcd75'); r(c, px + 7, y + 10, 2, 2, '#8b5a2b');
+  } else {
+    const b = Math.floor(temps / 250) % 2;
+    r(c, px + 7, y + 4 + b, 2, 5, '#ffcd75'); r(c, px + 7, y + 10 + b, 2, 2, '#ffcd75');
+  }
+}

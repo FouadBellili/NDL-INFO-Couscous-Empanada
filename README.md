@@ -12,6 +12,9 @@ Un musée en pixel art, vu du dessus, des réussites de l'Humanité entre 2006 e
 - Tab : aller directement d'œuvre en œuvre et de porte en porte (boutons accessibles posés sur la carte).
 - Visite guidée depuis le hall, liste complète sur « Toutes les œuvres ».
 
+## Aventure
+En mode Aventure, chaque salle est verrouillée par un boss (L’Astéroïde Titan, Le Super-Virus, Le Smog Géant, Le Grand Bug) qui couvre le sol de cases rouges avec des zones sûres, puis s’étourdit : c’est le moment de frapper (Espace ou X, bouton ⚔ sur mobile). Chaque œuvre est ensuite protégée par un petit gardien lié à la salle. Modes : Aventure, Aventure facile, Visite libre sans combat. La progression reste dans le navigateur (`localStorage`).
+
 ## Lancer en local
 Aucune installation ni compilation : HTML, CSS et JavaScript natifs.
 ```sh
