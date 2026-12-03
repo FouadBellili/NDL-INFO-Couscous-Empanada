@@ -14,8 +14,13 @@ async function demarrer() {
   const images = new Map();
   await Promise.all(salles.flatMap((s) => s.objets.map(async (o) => images.set(o.id, await chargerImage(o.image)))));
   await document.fonts.load('8px "Press Start 2P"').catch(() => {});
-  const titres = Object.fromEntries(salles.map((s) => [s.id, s]));
-  titres.hall = { titre: 'Hall d’accueil', intro: 'Quatre portes, quatre salles. Approchez-vous d’une porte pour l’ouvrir.' };
+  const titres = { hall: { titre: 'Hall d’accueil', intro: 'Quatre portes, quatre ailes. Chaque aile remonte le temps, de 2006 à 2046.', couleur: '#c9a66b' } };
+  for (const [id, z] of Object.entries(plan.zones)) {
+    if (id === 'hall') continue;
+    const s = salles.find((x) => x.id === z.theme);
+    const per = s.periodes[z.periode - 1].titre;
+    titres[id] = { titre: `${s.titre} · ${per}`, intro: z.periode === 1 ? s.intro : z.periode === 3 ? 'Souvenirs du futur : ces réussites n’ont pas encore eu lieu.' : `Les réussites de ${per}.`, couleur: s.couleur };
+  }
 
   const lieu = document.getElementById('lieu');
   const bandeau = document.getElementById('bandeau');
@@ -32,11 +37,11 @@ async function demarrer() {
   const progres = document.getElementById('progres');
   const combat = creerCombat({
     annoncer, banniere,
-    hud: ({ actif, boss, salles: ns, objets: no }) => {
+    hud: ({ actif, boss, salles: ns, portes: np }) => {
       barre.hidden = !boss;
       if (boss) { barre.querySelector('strong').textContent = boss.nom; barre.querySelector('i').style.width = `${(boss.pv / boss.max) * 100}%`; }
       btnAttaque.hidden = !actif;
-      progres.textContent = actif ? `Salles libérées : ${ns}/4 · Œuvres débloquées : ${no}/24` : 'Visite libre : tout le musée est ouvert.';
+      progres.textContent = actif ? `Ailes libérées : ${ns}/4 · Portes du temps ouvertes : ${np}/8` : 'Visite libre : tout le musée est ouvert.';
     },
   });
   let modeSauve = 'normal';
@@ -65,7 +70,7 @@ async function demarrer() {
   combat.changerMode(modeSauve);
   choixMode.addEventListener('change', () => { combat.changerMode(choixMode.value); annoncer(choixMode.selectedOptions[0].textContent); });
   btnAttaque.addEventListener('click', () => combat.attaque());
-  document.getElementById('btn-reset').addEventListener('click', () => { combat.reinitialiser(); banniere('Nouvelle aventure', 'Les salles et les œuvres sont de nouveau scellées.'); });
+  document.getElementById('btn-reset').addEventListener('click', () => { combat.reinitialiser(); banniere('Nouvelle aventure', 'Les ailes et les portes du temps sont de nouveau verrouillées.'); });
 
   // Liste des œuvres (alternative textuelle)
   const ul = document.getElementById('liste-objets');
@@ -74,10 +79,12 @@ async function demarrer() {
     li.innerHTML = `<strong></strong><ul></ul>`;
     li.querySelector('strong').textContent = s.titre;
     for (const o of s.objets) {
+      const per = s.periodes[o.periode - 1].titre;
       const l2 = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = `${o.nom} (${o.annee})${o.statut === 'imagine' ? ' – souvenir du futur' : ''}`;
+      b.title = per;
       b.addEventListener('click', () => {
         if (combat.etatObjet(o) !== 'libre') { const t = combat.raisonVerrou(o) + ' Ou choisissez le mode « Visite libre ».'; banniere('Pas encore…', t); annoncer(t); return; }
         musee.allerA(o.id, { marcher: false, puis: () => ouvrirZoom(o, { retourFocus: b }) });

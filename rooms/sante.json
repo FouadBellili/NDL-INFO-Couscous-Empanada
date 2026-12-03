@@ -5,20 +5,6 @@
   "intro": "Soigner, comprendre et protéger le vivant.",
   "objets": [
     {
-      "id": "arnm",
-      "nom": "Les vaccins à ARN messager",
-      "annee": 2020,
-      "auteurs": "Katalin Karikó, Drew Weissman et de nombreuses équipes",
-      "resume": "Des vaccins qui apprennent au corps à se défendre, conçus en quelques jours et produits en quelques mois.",
-      "pourquoi": "Après des décennies de recherche longtemps peu soutenue, cette technique a permis de vacciner des milliards de personnes contre le Covid-19. Karikó et Weissman ont reçu le prix Nobel de médecine en 2023.",
-      "source": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN",
-      "alt": "Une seringue au liquide bleu clair",
-      "statut": "reel",
-      "x": 3,
-      "y": 16,
-      "image": "assets/sante/arnm.png"
-    },
-    {
       "id": "crispr",
       "nom": "Les ciseaux génétiques CRISPR-Cas9",
       "annee": 2012,
@@ -28,9 +14,27 @@
       "source": "https://fr.wikipedia.org/wiki/CRISPR-Cas9",
       "alt": "Une double hélice d'ADN et une paire de ciseaux",
       "statut": "reel",
-      "x": 7,
-      "y": 16,
-      "image": "assets/sante/crispr.png"
+      "x": 31,
+      "y": 36,
+      "image": "assets/sante/crispr.png",
+      "periode": 1,
+      "zone": "sante-1"
+    },
+    {
+      "id": "arnm",
+      "nom": "Les vaccins à ARN messager",
+      "annee": 2020,
+      "auteurs": "Katalin Karikó, Drew Weissman et de nombreuses équipes",
+      "resume": "Des vaccins qui apprennent au corps à se défendre, conçus en quelques jours et produits en quelques mois.",
+      "pourquoi": "Après des décennies de recherche longtemps peu soutenue, cette technique a permis de vacciner des milliards de personnes contre le Covid-19. Karikó et Weissman ont reçu le prix Nobel de médecine en 2023.",
+      "source": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN",
+      "alt": "Une seringue au liquide bleu clair",
+      "statut": "reel",
+      "x": 39,
+      "y": 36,
+      "image": "assets/sante/arnm.png",
+      "periode": 1,
+      "zone": "sante-1"
     },
     {
       "id": "alphafold",
@@ -42,9 +46,11 @@
       "source": "https://fr.wikipedia.org/wiki/AlphaFold",
       "alt": "Un ruban vert replié comme une protéine",
       "statut": "reel",
-      "x": 11,
-      "y": 16,
-      "image": "assets/sante/alphafold.png"
+      "x": 31,
+      "y": 43,
+      "image": "assets/sante/alphafold.png",
+      "periode": 1,
+      "zone": "sante-1"
     },
     {
       "id": "paludisme",
@@ -56,9 +62,43 @@
       "source": "https://fr.wikipedia.org/wiki/Vaccin_contre_le_paludisme",
       "alt": "Un moustique et un bouclier vert",
       "statut": "reel",
-      "x": 3,
-      "y": 23,
-      "image": "assets/sante/paludisme.png"
+      "x": 17,
+      "y": 36,
+      "image": "assets/sante/paludisme.png",
+      "periode": 2,
+      "zone": "sante-2"
+    },
+    {
+      "id": "casgevy",
+      "nom": "Premier traitement par CRISPR autorisé",
+      "annee": 2023,
+      "auteurs": "Vertex Pharmaceuticals, CRISPR Therapeutics et les patients des essais",
+      "resume": "Pour la première fois, un médicament qui corrige l'ADN est autorisé, contre la drépanocytose.",
+      "pourquoi": "Onze ans après la découverte des ciseaux génétiques, des malades de la drépanocytose et de la bêta-thalassémie peuvent être soignés par une modification de leurs propres cellules.",
+      "alt": "Un globule rouge bien rond",
+      "statut": "reel",
+      "source": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel",
+      "image": "assets/sante/casgevy.png",
+      "periode": 2,
+      "x": 25,
+      "y": 36,
+      "zone": "sante-2"
+    },
+    {
+      "id": "lenacapavir",
+      "nom": "Une piqûre deux fois par an contre le VIH",
+      "annee": 2024,
+      "auteurs": "Gilead Sciences et les participantes des essais PURPOSE",
+      "resume": "Une injection tous les six mois protège presque totalement contre le VIH.",
+      "pourquoi": "Dans un grand essai mené en Afrique, aucune des femmes ayant reçu ce traitement préventif n'a été infectée. La revue Science en a fait la percée de l'année 2024.",
+      "alt": "Un calendrier avec deux dates entourées",
+      "statut": "reel",
+      "source": "https://en.wikipedia.org/wiki/Lenacapavir",
+      "image": "assets/sante/lenacapavir.png",
+      "periode": 2,
+      "x": 17,
+      "y": 43,
+      "zone": "sante-2"
     },
     {
       "id": "antibiotiques",
@@ -69,9 +109,26 @@
       "pourquoi": "La résistance aux antibiotiques était l'une des grandes menaces du siècle. Partager ouvertement les données a permis de la faire reculer partout, y compris dans les pays les plus pauvres.",
       "alt": "Une gélule rouge et blanche",
       "statut": "imagine",
-      "x": 7,
-      "y": 23,
-      "image": "assets/sante/antibiotiques.png"
+      "x": 3,
+      "y": 36,
+      "image": "assets/sante/antibiotiques.png",
+      "periode": 3,
+      "zone": "sante-3"
+    },
+    {
+      "id": "organes",
+      "nom": "Les organes imprimés en 3D",
+      "annee": 2039,
+      "auteurs": "Souvenir du futur : hôpitaux universitaires du monde entier",
+      "resume": "On imprime un rein ou un cœur à partir des cellules du patient.",
+      "pourquoi": "Les listes d'attente pour les greffes ont disparu, et il n'y a plus de rejet puisque l'organe est fait des propres cellules du malade.",
+      "alt": "Un cœur rose posé sur une grille d'imprimante",
+      "statut": "imagine",
+      "image": "assets/sante/organes.png",
+      "periode": 3,
+      "x": 11,
+      "y": 36,
+      "zone": "sante-3"
     },
     {
       "id": "grippe",
@@ -82,9 +139,25 @@
       "pourquoi": "Plus besoin de changer de vaccin chaque hiver. Le risque d'une grande pandémie grippale a fortement baissé.",
       "alt": "Un bouclier bleu qui entoure un virus vert",
       "statut": "imagine",
-      "x": 11,
-      "y": 23,
-      "image": "assets/sante/grippe.png"
+      "x": 3,
+      "y": 43,
+      "image": "assets/sante/grippe.png",
+      "periode": 3,
+      "zone": "sante-3"
+    }
+  ],
+  "periodes": [
+    {
+      "n": 1,
+      "titre": "2006 à 2020"
+    },
+    {
+      "n": 2,
+      "titre": "2021 à 2030"
+    },
+    {
+      "n": 3,
+      "titre": "2031 à 2046"
     }
   ]
 }

@@ -14,23 +14,11 @@
       "source": "https://fr.wikipedia.org/wiki/Raspberry_Pi",
       "alt": "Une petite carte électronique verte avec une framboise",
       "statut": "reel",
-      "x": 17,
-      "y": 35,
-      "image": "assets/numerique/raspberry-pi.png"
-    },
-    {
-      "id": "lets-encrypt",
-      "nom": "Let's Encrypt, le web chiffré pour tous",
-      "annee": 2015,
-      "auteurs": "Internet Security Research Group (association à but non lucratif)",
-      "resume": "Des certificats HTTPS gratuits et automatiques pour n'importe quel site web.",
-      "pourquoi": "Avant, sécuriser un site coûtait cher et était compliqué. Aujourd'hui, la grande majorité des pages web sont chiffrées.",
-      "source": "https://fr.wikipedia.org/wiki/Let%27s_Encrypt",
-      "alt": "Un cadenas doré fermé",
-      "statut": "reel",
-      "x": 21,
-      "y": 35,
-      "image": "assets/numerique/lets-encrypt.png"
+      "x": 45,
+      "y": 49,
+      "image": "assets/numerique/raspberry-pi.png",
+      "periode": 1,
+      "zone": "numerique-1"
     },
     {
       "id": "wikidata",
@@ -42,9 +30,27 @@
       "source": "https://fr.wikipedia.org/wiki/Wikidata",
       "alt": "Des barres rouges, vertes et bleues",
       "statut": "reel",
-      "x": 24,
-      "y": 35,
-      "image": "assets/numerique/wikidata.png"
+      "x": 56,
+      "y": 49,
+      "image": "assets/numerique/wikidata.png",
+      "periode": 1,
+      "zone": "numerique-1"
+    },
+    {
+      "id": "lets-encrypt",
+      "nom": "Let's Encrypt, le web chiffré pour tous",
+      "annee": 2015,
+      "auteurs": "Internet Security Research Group (association à but non lucratif)",
+      "resume": "Des certificats HTTPS gratuits et automatiques pour n'importe quel site web.",
+      "pourquoi": "Avant, sécuriser un site coûtait cher et était compliqué. Aujourd'hui, la grande majorité des pages web sont chiffrées.",
+      "source": "https://fr.wikipedia.org/wiki/Let%27s_Encrypt",
+      "alt": "Un cadenas doré fermé",
+      "statut": "reel",
+      "x": 45,
+      "y": 54,
+      "image": "assets/numerique/lets-encrypt.png",
+      "periode": 1,
+      "zone": "numerique-1"
     },
     {
       "id": "rgpd",
@@ -56,9 +62,59 @@
       "source": "https://fr.wikipedia.org/wiki/R%C3%A8glement_g%C3%A9n%C3%A9ral_sur_la_protection_des_donn%C3%A9es",
       "alt": "Un bouclier bleu entouré d'étoiles jaunes",
       "statut": "reel",
-      "x": 28,
-      "y": 35,
-      "image": "assets/numerique/rgpd.png"
+      "x": 56,
+      "y": 54,
+      "image": "assets/numerique/rgpd.png",
+      "periode": 1,
+      "zone": "numerique-1"
+    },
+    {
+      "id": "dsa",
+      "nom": "Le règlement sur les services numériques",
+      "annee": 2022,
+      "auteurs": "Union européenne",
+      "resume": "Une loi européenne oblige les grandes plateformes à lutter contre les contenus illégaux et à être plus transparentes.",
+      "pourquoi": "Les très grandes plateformes doivent évaluer leurs risques, expliquer leurs algorithmes et permettre aux utilisateurs de contester leurs décisions.",
+      "alt": "Une balance de la justice dorée",
+      "statut": "reel",
+      "source": "https://fr.wikipedia.org/wiki/R%C3%A8glement_sur_les_services_num%C3%A9riques",
+      "image": "assets/numerique/dsa.png",
+      "periode": 2,
+      "x": 45,
+      "y": 60,
+      "zone": "numerique-2"
+    },
+    {
+      "id": "ai-act",
+      "nom": "Le règlement européen sur l'IA",
+      "annee": 2024,
+      "auteurs": "Union européenne",
+      "resume": "La première grande loi au monde qui encadre l'intelligence artificielle selon ses risques.",
+      "pourquoi": "Certaines utilisations dangereuses sont interdites et les systèmes à haut risque doivent être contrôlés. Elle protège les droits des personnes face aux IA.",
+      "alt": "Une tête de robot avec un bouclier",
+      "statut": "reel",
+      "source": "https://fr.wikipedia.org/wiki/R%C3%A8glement_sur_l%27intelligence_artificielle",
+      "image": "assets/numerique/ai-act.png",
+      "periode": 2,
+      "x": 56,
+      "y": 60,
+      "zone": "numerique-2"
+    },
+    {
+      "id": "eaa",
+      "nom": "L'Acte européen sur l'accessibilité",
+      "annee": 2025,
+      "auteurs": "Union européenne",
+      "resume": "Sites, applications, distributeurs et liseuses doivent être accessibles aux personnes handicapées.",
+      "pourquoi": "Depuis juin 2025, de nombreux produits et services numériques vendus dans l'Union doivent pouvoir être utilisés par tous.",
+      "alt": "Le pictogramme bleu de l'accessibilité",
+      "statut": "reel",
+      "source": "https://en.wikipedia.org/wiki/European_Accessibility_Act",
+      "image": "assets/numerique/eaa.png",
+      "periode": 2,
+      "x": 45,
+      "y": 65,
+      "zone": "numerique-2"
     },
     {
       "id": "langues-signes",
@@ -69,9 +125,26 @@
       "pourquoi": "Conçue avec et par les personnes sourdes, cette technologie libre a rendu plus faciles l'école, le travail et la vie de tous les jours.",
       "alt": "Deux mains qui signent au-dessus d'un écran de sous-titres",
       "statut": "imagine",
-      "x": 17,
-      "y": 30,
-      "image": "assets/numerique/langues-signes.png"
+      "x": 45,
+      "y": 71,
+      "image": "assets/numerique/langues-signes.png",
+      "periode": 3,
+      "zone": "numerique-3"
+    },
+    {
+      "id": "reparables",
+      "nom": "Les ordinateurs réparables à vie",
+      "annee": 2035,
+      "auteurs": "Souvenir du futur : fabricants et ateliers de réparation",
+      "resume": "Chaque appareil se démonte et se répare avec un simple tournevis, pièces disponibles pendant 30 ans.",
+      "pourquoi": "Les déchets électroniques ont fondu et un ordinateur se garde désormais aussi longtemps qu'un meuble.",
+      "alt": "Un ordinateur portable et une clé de réparation",
+      "statut": "imagine",
+      "image": "assets/numerique/reparables.png",
+      "periode": 3,
+      "x": 56,
+      "y": 71,
+      "zone": "numerique-3"
     },
     {
       "id": "internet-sobre",
@@ -82,9 +155,25 @@
       "pourquoi": "Sites légers, appareils réparables et gardés plus longtemps, centres de données chauffant les villes : l'éco-conception est devenue la norme.",
       "alt": "Un signal wifi au-dessus d'une feuille verte",
       "statut": "imagine",
-      "x": 28,
-      "y": 30,
-      "image": "assets/numerique/internet-sobre.png"
+      "x": 45,
+      "y": 76,
+      "image": "assets/numerique/internet-sobre.png",
+      "periode": 3,
+      "zone": "numerique-3"
+    }
+  ],
+  "periodes": [
+    {
+      "n": 1,
+      "titre": "2006 à 2020"
+    },
+    {
+      "n": 2,
+      "titre": "2021 à 2030"
+    },
+    {
+      "n": 3,
+      "titre": "2031 à 2046"
     }
   ]
 }

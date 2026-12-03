@@ -13,7 +13,7 @@ async function demarrer() {
     li.innerHTML = `<a href="musee.html?salle=${s.id}">
       <h3>${s.titre}</h3>
       <p>${s.intro}</p>
-      <p class="legende">${s.objets.length} œuvres, dont ${s.objets.length - reels} souvenirs du futur</p>
+      <p class="legende">${s.objets.length} œuvres en 3 périodes, dont ${s.objets.length - reels} souvenirs du futur</p>
       <div class="apercu pixel" aria-hidden="true">${s.objets.slice(0, 4).map((o) => `<img src="${o.image}" alt="" width="16" height="16">`).join('')}</div>
     </a>`;
     ul.append(li);

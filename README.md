@@ -2,7 +2,7 @@
 
 Projet de l'équipe **Couscous-Empanada** (Fouad, Ali, Ambroise) pour la **Nuit de l'Info 2026**.
 
-Un musée en pixel art, vu du dessus, des réussites de l'Humanité entre 2006 et 2046. Sur une seule grande carte, on promène un personnage animé depuis le hall (tapis rouge, fontaine, colonnes), on ouvre les portes des quatre salles (Espace, Santé et vivant, Climat et planète, Numérique et société), chacune avec son ambiance et son éclairage, et on ouvre chaque œuvre en grand avec son cartel. Les réussites après 2026 sont des « souvenirs du futur », imaginés et signalés comme tels.
+Un musée en pixel art, vu du dessus, des réussites de l'Humanité entre 2006 et 2046. Sur une seule grande carte, on promène un personnage animé depuis le hall (tapis rouge, fontaine, colonnes), on ouvre les portes des quatre ailes (Espace, Santé et vivant, Climat et planète, Numérique et société), chacune avec son ambiance, son éclairage et trois salles par période, et on ouvre chaque œuvre en grand avec son cartel. Les réussites après 2026 sont des « souvenirs du futur », imaginés et signalés comme tels.
 
 **En ligne :** https://fouadbellili.github.io/NDL-INFO-Couscous-Empanada/
 
@@ -13,7 +13,7 @@ Un musée en pixel art, vu du dessus, des réussites de l'Humanité entre 2006 e
 - Visite guidée depuis le hall, liste complète sur « Toutes les œuvres ».
 
 ## Aventure
-En mode Aventure, chaque salle est verrouillée par un boss (L’Astéroïde Titan, Le Super-Virus, Le Smog Géant, Le Grand Bug) qui couvre le sol de cases rouges avec des zones sûres, puis s’étourdit : c’est le moment de frapper (Espace ou X, bouton ⚔ sur mobile). Chaque œuvre est ensuite protégée par un petit gardien lié à la salle. Modes : Aventure, Aventure facile, Visite libre sans combat. La progression reste dans le navigateur (`localStorage`).
+Chaque aile remonte le temps en trois salles : 2006-2020, 2021-2030, 2031-2046 (souvenirs du futur), 37 œuvres au total. En mode Aventure, l’entrée de chaque aile est gardée par un boss (L’Astéroïde Titan, Le Super-Virus, Le Smog Géant, Le Grand Bug) qui couvre le sol de cases rouges avec des zones sûres, puis s’étourdit : c’est le moment de frapper (Espace ou X, bouton ⚔ sur mobile). Pour franchir une porte du temps, on lance un combat : les œuvres de la salle se réveillent et attaquent, il faut toutes les battre. Modes : Aventure, Aventure facile, Visite libre sans combat. La progression reste dans le navigateur (`localStorage`).
 
 ## Lancer en local
 Aucune installation ni compilation : HTML, CSS et JavaScript natifs.

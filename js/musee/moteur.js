@@ -20,14 +20,14 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   for (const p of plan.portes) { p.ouverture = 0; p.ouvert = false; p.cases.forEach(([x, y], i) => portes.set(`${x},${y}`, { p, i })); }
 
   const zoneDe = (x, y) => {
-    for (const [id, [x0, y0, x1, y1]] of Object.entries(plan.zones)) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return id;
+    for (const [id, { rect: [x0, y0, x1, y1] }] of Object.entries(plan.zones)) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return id;
     return null;
   };
   const zoneTheme = (x, y) => {
     let z = zoneDe(x, y);
-    if (z) return z;
+    if (z) return plan.zones[z].theme;
     // murs : thème de la salle voisine
-    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { z = zoneDe(x + dx, y + dy); if (z) return z; }
+    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { z = zoneDe(x + dx, y + dy); if (z) return plan.zones[z].theme; }
     return 'hall';
   };
   const car = (x, y) => (carte[y] || '')[x] || ' ';
@@ -51,14 +51,15 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   // ---------- Lumières ----------
   const lumieres = [];
   for (const o of objets.values()) lumieres.push({ x: o.x * T + 8, y: o.y * T + 4, r: 34, coul: A.THEMES[o.salle.id].lumiere, imagine: o.statut === 'imagine' });
-  lumieres.push({ x: 23 * T, y: 20 * T, r: 60, coul: 'rgba(140,220,255,' });
+  const [fx0, fy0] = plan.fontaine;
+  lumieres.push({ x: (fx0 + 1) * T, y: (fy0 + 1) * T, r: 60, coul: 'rgba(140,220,255,' });
   for (const p of plan.portes) { const [x, y] = p.cases[0]; lumieres.push({ x: x * T + (p.sens === 'h' ? 16 : 8), y: y * T + (p.sens === 'h' ? 12 : 16), r: 26, coul: 'rgba(255,205,117,' }); }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (car(x, y) === 'c') lumieres.push({ x: x * T + 8, y: y * T - 4, r: 22, coul: 'rgba(255,214,140,' });
 
   const nuit = document.createElement('canvas');
   nuit.width = fixe.width; nuit.height = fixe.height;
   const n = nuit.getContext('2d');
-  for (const [id, [x0, y0, x1, y1]] of Object.entries(plan.zones)) { n.fillStyle = A.THEMES[id].ambiance; n.fillRect((x0 - 1) * T, (y0 - 1) * T, (x1 - x0 + 3) * T, (y1 - y0 + 3) * T); }
+  for (const { rect: [x0, y0, x1, y1], theme } of Object.values(plan.zones)) { n.fillStyle = A.THEMES[theme].ambiance; n.fillRect((x0 - 1) * T, (y0 - 1) * T, (x1 - x0 + 3) * T, (y1 - y0 + 3) * T); }
   n.globalCompositeOperation = 'destination-out';
   for (const l of lumieres) { const g = n.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r); g.addColorStop(0, 'rgba(0,0,0,0.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); n.fillStyle = g; n.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2); }
 
@@ -77,9 +78,9 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   let i = 0;
   for (const o of objets.values()) {
     const dec = i++;
-    sprites.push({ y: o.y, x: o.x, dessin: (cx, t) => { A.socle(cx, o.x * T, o.y * T, o.salle.id); const e = combat.etatObjet(o); if (e === 'libre') A.oeuvre(cx, images.get(o.id), o.x * T, o.y * T, mouvementReduit() ? 0 : t, dec); else A.voile(cx, o.x * T, o.y * T, e, t); } });
+    sprites.push({ y: o.y, x: o.x, dessin: (cx, t) => { A.socle(cx, o.x * T, o.y * T, o.salle.id); const e = combat.etatObjet(o); if (e === 'libre') A.oeuvre(cx, images.get(o.id), o.x * T, o.y * T, mouvementReduit() ? 0 : t, dec); else if (e !== 'eveil') A.voile(cx, o.x * T, o.y * T, e, t); } });
   }
-  sprites.push({ y: 20, x: 22, dessin: (cx, t) => A.fontaine(cx, 22, 19, 22 * T, 19 * T, mouvementReduit() ? 0 : t) });
+  sprites.push({ y: fy0 + 1, x: fx0, dessin: (cx, t) => A.fontaine(cx, fx0, fy0, fx0 * T, fy0 * T, mouvementReduit() ? 0 : t) });
   for (const [k, { p, i: idx }] of portes) { const [x, y] = k.split(',').map(Number); sprites.push({ y: y - 0.5, x, dessin: (cx) => A.porte(cx, p.sens, idx, x * T, y * T, p.ouverture, p.salle) }); }
 
   // ---------- État du personnage ----------
@@ -179,7 +180,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   function interagir() {
     const [fx, fy] = devant();
     const p = porteEn(fx, fy);
-    if (p && p.verrou) { refus('La porte est verrouillée tant que le boss n’est pas vaincu.'); return true; }
+    if (p && p.verrou) { if (!combat.porteVerrouillee(p)) refus(combat.raisonPorte(p)); return true; }
     if (p && !p.ouvert) { ouvrirPorte(p); return true; }
     if (proche) { voir(proche); return true; }
     return false;
@@ -225,11 +226,15 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   });
 
   function allerVersPorte(p) {
-    if (p.verrou) { refus('La porte est verrouillée tant que le boss n’est pas vaincu.'); return; }
+    if (p.verrou) {
+      // une porte du temps verrouillée : on s'en approche, et le combat se lance
+      const [cx, cy] = p.cases[0], [ex, ey] = p.entree;
+      allerEn(2 * cx - ex, 2 * cy - ey, () => { joueur.dir = p.sens === 'h' ? (ey < cy ? 'haut' : 'bas') : (ex < cx ? 'gauche' : 'droite'); if (!combat.porteVerrouillee(p)) refus(combat.raisonPorte(p)); });
+      return;
+    }
     ouvrirPorte(p);
-    const [ex, ey] = p.entree;
-    const dedans = zoneDe(joueur.x, joueur.y) === p.salle;
-    if (dedans) { const [cx, cy] = p.cases[0]; allerEn(p.sens === 'h' ? cx : cx + (cx < 22 ? 2 : -2), p.sens === 'h' ? cy + (cy < 20 ? 2 : -2) : cy); }
+    const [ex, ey] = p.entree, [cx, cy] = p.cases[0];
+    if (zoneDe(joueur.x, joueur.y) === p.vers) allerEn(2 * cx - ex, 2 * cy - ey);
     else allerEn(ex, ey);
   }
 
@@ -255,8 +260,9 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const [x, y] = p.cases[0];
     b.style.setProperty('--x', x); b.style.setProperty('--y', y);
     b.style.setProperty('--l', p.sens === 'h' ? 2 : 1); b.style.setProperty('--h', p.sens === 'h' ? 1 : 2);
-    const titre = salles.find((s) => s.id === p.salle).titre;
-    b.setAttribute('aria-label', `Porte de la salle ${titre} : ouvrir et entrer`);
+    const s = salles.find((x) => x.id === p.salle);
+    const per = s.periodes[plan.zones[p.vers].periode - 1].titre;
+    b.setAttribute('aria-label', p.type === 'boss' ? `Porte de l’aile ${s.titre} : entrer` : `Porte du temps de l’aile ${s.titre}, vers ${per}`);
     b.addEventListener('click', () => allerVersPorte(p));
     b.addEventListener('focus', () => { cible = [x, y]; });
     monde.append(b);
@@ -335,8 +341,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     ctx.translate(-cx, -cy);
     // scintillement des étoiles du sol de la salle Espace
     if (!mouvementReduit()) {
-      const [x0, y0, x1, y1] = plan.zones.espace;
-      for (let k = 0; k < 6; k++) {
+      for (const { rect: [x0, y0, x1, y1] } of Object.values(plan.zones).filter((z) => z.theme === 'espace')) for (let k = 0; k < 4; k++) {
         const s = Math.floor(t / 300) + k * 17;
         const sx = x0 + Math.floor(A.alea(s, k) * (x1 - x0 + 1)), sy = y0 + Math.floor(A.alea(k, s) * (y1 - y0 + 1));
         ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(sx * T + 7, sy * T + 7, 2, 2);
@@ -378,14 +383,14 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   // ---------- Mini-carte ----------
   let mini = null, miniFond = null;
   function miniCarte(cv) {
-    mini = cv; mini.width = W * 3; mini.height = H * 3;
+    mini = cv; mini.width = W * 2; mini.height = H * 2;
     miniFond = document.createElement('canvas'); miniFond.width = mini.width; miniFond.height = mini.height;
     const m = miniFond.getContext('2d');
     const coul = { hall: '#c9a66b', espace: '#3b5dc9', sante: '#2f8a8f', climat: '#38b764', numerique: '#7a3a8a' };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const c = car(x, y); if (c === ' ') continue;
       m.fillStyle = c === '#' ? '#0e0c18' : c === 'D' ? '#ffcd75' : objets.has(`${x},${y}`) ? '#f4f4f4' : coul[zoneTheme(x, y)];
-      m.fillRect(x * 3, y * 3, 3, 3);
+      m.fillRect(x * 2, y * 2, 2, 2);
     }
   }
   function dessinerMiniCarte() {
@@ -393,12 +398,12 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     const m = mini.getContext('2d');
     m.drawImage(miniFond, 0, 0);
     m.strokeStyle = 'rgba(255,255,255,0.7)'; m.lineWidth = 1;
-    m.strokeRect(camera.x / T * 3 + 0.5, camera.y / T * 3 + 0.5, canvas.width / T * 3, canvas.height / T * 3);
-    m.fillStyle = '#ef7d57'; m.fillRect(joueur.x * 3 - 1, joueur.y * 3 - 1, 5, 5);
+    m.strokeRect(camera.x / T * 2 + 0.5, camera.y / T * 2 + 0.5, canvas.width / T * 2, canvas.height / T * 2);
+    m.fillStyle = '#ef7d57'; m.fillRect(joueur.x * 2 - 1, joueur.y * 2 - 1, 4, 4);
   }
 
   combat.brancher({
-    plan, salles, joueur, positionJoueur, libreBase, caseDevant, zone: () => zone,
+    plan, salles, images, objets: [...objets.values()], joueur, positionJoueur, libreBase, caseDevant, zone: () => zone,
     placer(x, y) { joueur.chemin = []; joueur.puis = null; tenues = []; joueur.x = x; joueur.y = y; joueur.t = 1; zone = zoneDe(x, y) || zone; centrer(true); majProche(); },
   });
   redimensionner();
@@ -408,7 +413,7 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
   return {
     allerA, miniCarte, parId, boutons,
     teleporter(salleId) {
-      const p = plan.portes.find((x) => x.salle === salleId);
+      const p = plan.portes.find((x) => x.salle === salleId && x.type === 'boss');
       if (!p) return;
       p.ouvert = true; p.ouverture = 1;
       joueur.x = p.entree[0]; joueur.y = p.entree[1]; joueur.t = 1;

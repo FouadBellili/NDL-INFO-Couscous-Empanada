@@ -27,7 +27,7 @@
   position: absolute; left: 10px; top: 10px; font-family: var(--police-titre); font-size: 0.6rem;
   background: rgba(26, 28, 44, 0.85); border: 3px solid #000; border-left: 8px solid var(--couleur-salle, #c9a66b); padding: 0.45rem 0.6rem; color: #fff;
 }
-#mini { position: absolute; right: 10px; top: 10px; width: 138px; height: 120px; image-rendering: pixelated; border: 3px solid #000; background: rgba(11, 10, 20, 0.85); box-shadow: 3px 3px 0 #000; }
+#mini { position: absolute; right: 10px; top: 10px; width: 153px; height: 120px; image-rendering: pixelated; border: 3px solid #000; background: rgba(11, 10, 20, 0.85); box-shadow: 3px 3px 0 #000; }
 .bandeau {
   position: absolute; left: 50%; top: 18%; transform: translate(-50%, -12px); opacity: 0; text-align: center;
   background: rgba(26, 28, 44, 0.92); border: 4px solid #000; border-top: 10px solid var(--couleur-salle, #c9a66b);
@@ -45,7 +45,7 @@
 .liste-salle summary { cursor: pointer; font-weight: 700; }
 .liste-salle ul ul { padding-left: 1.2rem; }
 .liste-salle button { background: none; border: 0; color: var(--couleur-lien); text-decoration: underline; cursor: pointer; font: inherit; padding: 0.2rem 0; text-align: left; }
-@media (max-width: 600px) { #mini { width: 92px; height: 80px; } .lieu { font-size: 0.5rem; } }
+@media (max-width: 600px) { #mini { width: 102px; height: 80px; } .lieu { font-size: 0.5rem; } }
 @media (prefers-reduced-motion: reduce) { .bandeau { transition: none; } }
 .mode { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
 .mode select { font: inherit; font-weight: 400; padding: 0.55rem; background: var(--couleur-surface); color: var(--couleur-texte); border: 3px solid #000; box-shadow: 3px 3px 0 #000; }

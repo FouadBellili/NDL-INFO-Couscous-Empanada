@@ -1,4 +1,4 @@
-// Combats : un boss libère chaque salle, un gardien protège chaque œuvre.
+// Combats : un boss libère chaque aile ; aux portes du temps, les œuvres de la salle se réveillent.
 import { T } from './art.js';
 
 export const MODES = {
@@ -12,7 +12,6 @@ const BOSS = {
   climat: 'Le Smog Géant',
   numerique: 'Le Grand Bug',
 };
-const GARDIEN = { espace: 'Débris spatial', sante: 'Microbe', climat: 'Nuage de CO₂', numerique: 'Bug informatique' };
 const CLE = 'musee-progres-v1';
 const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -21,11 +20,11 @@ export function creerCombat({ annoncer, banniere, hud }) {
   let api = null;
   let mode = 'normal';
   let reglages = MODES.normal;
-  let progres = { salles: [], objets: [] };
+  let progres = { salles: [], portes: [] };
   try { progres = JSON.parse(localStorage.getItem(CLE)) || progres; } catch { /* stockage indisponible */ }
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(progres)); } catch { /* rien */ } };
 
-  const st = { coeurs: 5, invul: 0, attaque: 0, recharge: 0, gardiens: [], boss: null, particules: [], secousse: 0, ko: 0 };
+  const st = { coeurs: 5, invul: 0, attaque: 0, recharge: 0, eveil: null, boss: null, particules: [], secousse: 0, ko: 0 };
   const tampon = document.createElement('canvas'); tampon.width = 48; tampon.height = 48;
   const tc = tampon.getContext('2d');
 
@@ -34,18 +33,18 @@ export function creerCombat({ annoncer, banniere, hud }) {
 
   function brancher(a) {
     api = a;
+    progres.portes = progres.portes || [];
     st.coeurs = reglages ? reglages.coeurs : 0;
-    for (const s of api.salles) if (progres.salles.includes(s.id)) creerGardiens(s.id);
+    verrouillerPortes();
     majHud();
   }
 
   function changerMode(m) {
     mode = m; reglages = MODES[m];
-    st.boss = null; st.gardiens = []; st.ko = 0;
-    for (const p of api.plan.portes) p.verrou = false;
+    st.boss = null; st.eveil = null; st.ko = 0;
+    verrouillerPortes();
     if (reglages) {
       st.coeurs = reglages.coeurs;
-      for (const s of api.salles) if (progres.salles.includes(s.id)) creerGardiens(s.id);
       const z = api.zone();
       if (z && z !== 'hall') entreeZone(z);
     }
@@ -53,25 +52,27 @@ export function creerCombat({ annoncer, banniere, hud }) {
   }
 
   function reinitialiser() {
-    progres = { salles: [], objets: [] }; sauver();
+    progres = { salles: [], portes: [] }; sauver();
     changerMode(mode);
   }
 
   function etatObjet(o) {
     if (!actif()) return 'libre';
+    if (st.eveil && st.eveil.ennemis.some((m) => m.o === o && m.retour < 1)) return 'eveil';
     if (!progres.salles.includes(o.salle.id)) return 'scelle';
-    if (!progres.objets.includes(o.id)) return 'garde';
     return 'libre';
   }
 
   // ---------- Boss ----------
-  function entreeZone(z) {
-    if (!actif() || z === 'hall' || salleLibre(z) || st.boss) return;
-    const [x0, y0, x1, y1] = api.plan.zones[z];
+  function entreeZone(zid) {
+    const zi = api.plan.zones[zid];
+    if (!actif() || !zi || zi.periode !== 1 || salleLibre(zi.theme) || st.boss) return;
+    const z = zi.theme;
+    const [x0, y0, x1, y1] = zi.rect;
     const bx = Math.floor((x0 + x1) / 2), by = Math.floor((y0 + y1) / 2);
-    const porte = api.plan.portes.find((p) => p.salle === z);
+    const porte = api.plan.portes.find((p) => p.salle === z && p.type === 'boss');
     porte.ouvert = false; porte.verrou = true;
-    st.boss = { salle: z, nom: BOSS[z], x: bx, y: by, pv: reglages.bossPV, max: reglages.bossPV, phase: 'intro', temps: 1400, vague: 0, alerte: null, flash: 0, porte, enchainer: 0 };
+    st.boss = { zone: zid, salle: z, nom: BOSS[z], x: bx, y: by, pv: reglages.bossPV, max: reglages.bossPV, phase: 'intro', temps: 1400, vague: 0, alerte: null, flash: 0, porte, enchainer: 0 };
     st.coeurs = reglages.coeurs;
     banniere(`${BOSS[z]} !`, 'La porte se referme. Évitez les cases rouges, puis frappez le boss quand il est étourdi.');
     annoncer(`Combat : ${BOSS[z]}. Évitez les cases rouges. Quand le boss est étourdi, approchez-vous et attaquez avec Espace ou X.`);
@@ -82,7 +83,7 @@ export function creerCombat({ annoncer, banniere, hud }) {
 
   function motif(n, k) {
     const b = st.boss;
-    const [x0, y0, x1, y1] = api.plan.zones[b.salle];
+    const [x0, y0, x1, y1] = api.plan.zones[b.zone].rect;
     const cx = b.x + 0.5, cy = b.y + 0.5;
     const set = new Set();
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
@@ -133,46 +134,83 @@ export function creerCombat({ annoncer, banniere, hud }) {
   function liberer(z) {
     st.boss = null;
     progres.salles.push(z); sauver();
-    const p = api.plan.portes.find((x) => x.salle === z);
+    const p = api.plan.portes.find((x) => x.salle === z && x.type === 'boss');
     p.verrou = false; p.ouvert = true;
-    creerGardiens(z);
     const titre = api.salles.find((s) => s.id === z).titre;
-    banniere('Salle libérée !', `${titre} : chaque œuvre a encore son gardien. Battez-le pour la découvrir.`);
-    annoncer(`Bravo, salle ${titre} libérée. Chaque œuvre est protégée par un petit gardien.`);
+    banniere('Aile libérée !', `${titre} : les œuvres de 2006 à 2020 sont à vous. Pour remonter le temps, ouvrez la porte du fond.`);
+    annoncer(`Bravo, aile ${titre} libérée. Pour passer à la période suivante, allez à la porte du temps au fond de la salle et appuyez sur Entrée : un combat commencera.`);
     st.coeurs = reglages.coeurs;
     majHud();
   }
 
-  // ---------- Gardiens ----------
-  function creerGardiens(z) {
-    st.gardiens = st.gardiens.filter((g) => g.salle !== z);
-    for (const o of api.salles.find((s) => s.id === z).objets) {
-      if (progres.objets.includes(o.id)) continue;
-      const c = api.caseDevant(o);
-      if (!c) continue;
-      st.gardiens.push({ o, salle: z, x: c[0] + 0.5, y: c[1] + 0.5, hx: c[0] + 0.5, hy: c[1] + 0.5, pv: reglages.gardienPV, flash: 0, phase: Math.random() * 6, mort: 0 });
-    }
+  // ---------- Portes du temps : les œuvres de la salle se réveillent ----------
+  function porteVerrouillee(p) {
+    if (!actif() || p.type !== 'temps' || st.eveil || st.boss) return false;
+    const zone = p.de;
+    if (api.zone() !== zone) return false;
+    const objets = api.objets.filter((o) => o.zone === zone);
+    st.eveil = {
+      porte: p, zone, phase: 'reveil', temps: 900,
+      ennemis: objets.map((o, i) => ({ o, x: o.x + 0.5, y: o.y + 0.5, ox: o.x + 0.5, oy: o.y + 0.5, vx: 0, vy: 0, pv: reglages.gardienPV, flash: 0, k: i * 1.7, vaincu: false, retour: 0 })),
+    };
+    st.coeurs = reglages.coeurs;
+    const s = api.salles.find((x) => x.id === p.salle);
+    const per = s.periodes[api.plan.zones[p.vers].periode - 1].titre;
+    banniere('Les œuvres se réveillent !', `Battez-les pour ouvrir la porte du temps vers ${per}.`);
+    annoncer(`Combat : les ${objets.length} œuvres de la salle prennent vie. Frappez chacune avec Espace ou X pour ouvrir la porte vers ${per}.`);
+    majHud();
+    return true;
   }
 
-  function majGardiens(dt) {
-    const [jx, jy] = centreJoueur();
-    const zj = api.zone();
-    for (const g of st.gardiens) {
-      g.flash = Math.max(0, g.flash - dt);
-      g.phase += dt / 400;
-      const dx = jx - g.x, dy = jy - g.y, d = Math.hypot(dx, dy);
-      let vx = 0, vy = 0;
-      if (zj === g.salle && d < 3.5 && st.ko <= 0) { vx = dx / d; vy = dy / d; }
-      else { const hx = g.hx + Math.cos(g.phase) * 0.8 - g.x, hy = g.hy + Math.sin(g.phase * 1.3) * 0.5 - g.y; const hd = Math.hypot(hx, hy) || 1; if (hd > 0.1) { vx = hx / hd * 0.5; vy = hy / hd * 0.5; } }
-      const v = reglages.vitesse * dt / 1000;
-      const [x0, y0, x1, y1] = api.plan.zones[g.salle];
-      const nx = Math.min(x1 + 0.6, Math.max(x0 + 0.4, g.x + vx * v));
-      const ny = Math.min(y1 + 0.6, Math.max(y0 + 0.4, g.y + vy * v));
-      if (api.libreBase(Math.floor(nx), Math.floor(g.y))) g.x = nx;
-      if (api.libreBase(Math.floor(g.x), Math.floor(ny))) g.y = ny;
-      if (d < 0.72 && st.ko <= 0) blesser();
+  function majEveil(dt) {
+    const e = st.eveil;
+    if (!e) return;
+    e.temps -= dt;
+    if (e.phase === 'reveil') {
+      const p = 1 - Math.max(0, e.temps) / 900;
+      for (const m of e.ennemis) m.y = m.oy - 0.9 * p;
+      if (e.temps <= 0) {
+        e.phase = 'combat';
+        for (const m of e.ennemis) { const a = Math.random() * Math.PI * 2; m.vx = Math.cos(a); m.vy = Math.sin(a); }
+      }
+      return;
     }
-    st.gardiens = st.gardiens.filter((g) => !g.fini);
+    if (e.phase === 'fin') { if (e.temps <= 0) ouvrirPorteTemps(); return; }
+    const [jx, jy] = centreJoueur();
+    const [x0, y0, x1, y1] = api.plan.zones[e.zone].rect;
+    for (const m of e.ennemis) {
+      m.flash = Math.max(0, m.flash - dt);
+      if (m.vaincu) { m.retour = Math.min(1, m.retour + dt / 600); m.x += (m.ox - m.x) * 0.15; m.y += (m.oy - m.y) * 0.15; continue; }
+      // rebondit dans la salle en se rapprochant un peu du visiteur
+      const dx = jx - m.x, dy = jy - m.y, d = Math.hypot(dx, dy) || 1;
+      m.vx += (dx / d) * 0.9 * dt / 1000; m.vy += (dy / d) * 0.9 * dt / 1000;
+      const n = Math.hypot(m.vx, m.vy) || 1; m.vx /= n; m.vy /= n;
+      const v = reglages.vitesse * dt / 1000;
+      let nx = m.x + m.vx * v, ny = m.y + m.vy * v;
+      if (nx < x0 + 0.4 || nx > x1 + 0.6 || !api.libreBase(Math.floor(nx), Math.floor(m.y))) { m.vx = -m.vx; nx = m.x; }
+      if (ny < y0 + 0.4 || ny > y1 + 0.6 || !api.libreBase(Math.floor(m.x), Math.floor(ny))) { m.vy = -m.vy; ny = m.y; }
+      m.x = nx; m.y = ny;
+      if (d < 0.72) blesser();
+    }
+    if (e.ennemis.every((m) => m.vaincu)) { e.phase = 'fin'; e.temps = 900; }
+  }
+
+  function ouvrirPorteTemps() {
+    const e = st.eveil;
+    st.eveil = null;
+    progres.portes.push(e.porte.id); sauver();
+    e.porte.verrou = false; e.porte.ouvert = true;
+    const s = api.salles.find((x) => x.id === e.porte.salle);
+    const per = s.periodes[api.plan.zones[e.porte.vers].periode - 1].titre;
+    banniere('La porte du temps s’ouvre', `${s.titre} : ${per}`);
+    annoncer(`Bravo ! Les œuvres ont retrouvé leur vitrine. La porte vers ${per} est ouverte.`);
+    st.coeurs = reglages.coeurs;
+    majHud();
+  }
+
+  function verrouillerPortes() {
+    for (const p of api.plan.portes) p.verrou = actif() && p.type === 'temps' && !progres.portes.includes(p.id);
+    for (const p of api.plan.portes) if (p.verrou) { p.ouvert = false; p.ouverture = 0; }
   }
 
   // ---------- Joueur ----------
@@ -185,7 +223,7 @@ export function creerCombat({ annoncer, banniere, hud }) {
     jaillir(jx * T, jy * T, '#ff5a6e', 10);
     if (st.coeurs <= 0) {
       st.ko = 1400;
-      annoncer('Vous êtes à terre. Retour devant la porte, le combat recommence.');
+      annoncer('Vous êtes à terre. Vous revenez à l’entrée de la salle ; relancez le combat quand vous voulez.');
     } else annoncer(`Aïe ! Il vous reste ${st.coeurs} cœur${st.coeurs > 1 ? 's' : ''}.`);
     majHud();
   }
@@ -199,12 +237,12 @@ export function creerCombat({ annoncer, banniere, hud }) {
       api.placer(2 * dx - ex, 2 * dy - ey);
       p.verrou = false; p.ouvert = false;
       st.boss = null;
-    } else {
-      const z = api.zone();
-      const p = api.plan.portes.find((x) => x.salle === z);
+    } else if (st.eveil) {
+      const z = st.eveil.zone;
+      st.eveil = null;
+      const p = api.plan.portes.find((x) => x.vers === z);
       if (p) api.placer(p.entree[0], p.entree[1]);
     }
-    for (const g of st.gardiens) { g.x = g.hx; g.y = g.hy; g.pv = reglages.gardienPV; }
     majHud();
   }
 
@@ -214,17 +252,15 @@ export function creerCombat({ annoncer, banniere, hud }) {
     const [jx, jy] = centreJoueur();
     const [dx, dy] = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0] }[api.joueur.dir];
     const ax = jx + dx * 0.85, ay = jy + dy * 0.85;
-    for (const g of st.gardiens) {
-      if (g.fini || Math.hypot(g.x - ax, g.y - ay) > 1.05) continue;
-      g.pv--; g.flash = 160; g.x += dx * 0.6; g.y += dy * 0.6;
-      jaillir(g.x * T, g.y * T, '#ffffff', 6);
-      if (g.pv <= 0) {
-        g.fini = true;
-        progres.objets.push(g.o.id); sauver();
-        jaillir(g.x * T, g.y * T, '#ffcd75', 22);
-        annoncer(`${GARDIEN[g.salle]} vaincu : « ${g.o.nom} » est débloquée. Appuyez sur Entrée devant elle.`);
-        banniere('Œuvre débloquée !', g.o.nom);
-        majHud();
+    if (st.eveil && st.eveil.phase === 'combat') for (const m of st.eveil.ennemis) {
+      if (m.vaincu || Math.hypot(m.x - ax, m.y - ay) > 1.05) continue;
+      m.pv--; m.flash = 160; m.x += dx * 0.5; m.y += dy * 0.5; m.vx = dx; m.vy = dy;
+      jaillir(m.x * T, m.y * T, '#ffffff', 6);
+      if (m.pv <= 0) {
+        m.vaincu = true;
+        jaillir(m.x * T, m.y * T, '#ffcd75', 18);
+        const reste = st.eveil.ennemis.filter((x) => !x.vaincu).length;
+        annoncer(`« ${m.o.nom} » retourne dans sa vitrine.${reste ? ` Encore ${reste}.` : ''}`);
       }
     }
     const b = st.boss;
@@ -261,7 +297,7 @@ export function creerCombat({ annoncer, banniere, hud }) {
     if (!actif()) return;
     if (st.ko > 0) { st.ko -= dt; if (st.ko <= 0) relever(); return; }
     majBoss(dt);
-    majGardiens(dt);
+    majEveil(dt);
   }
 
   function decalage() {
@@ -274,9 +310,17 @@ export function creerCombat({ annoncer, banniere, hud }) {
   function sprites(t) {
     const liste = [];
     if (!actif()) return liste;
-    for (const g of st.gardiens) {
-      if (g.fini) continue;
-      liste.push({ y: g.y - 0.4, dessin: (c) => avecFlash(c, g.flash > 0, 16, (k) => dessinerGardien(k, g.salle, t + g.phase * 400), g.x * T - 8, g.y * T - 12 + Math.sin(t / 220 + g.phase) * 1.5) });
+    if (st.eveil) for (const m of st.eveil.ennemis) {
+      if (m.retour >= 1) continue;
+      const img = api.images.get(m.o.id);
+      const bob = st.eveil.phase === 'combat' && !m.vaincu ? Math.sin(t / 160 + m.k) * 1.5 : 0;
+      liste.push({ y: m.y + 0.2, dessin: (c) => {
+        c.save();
+        if (m.vaincu) c.globalAlpha = 1 - m.retour;
+        c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(m.x * T, m.y * T + 9, 6, 2, 0, 0, Math.PI * 2); c.fill();
+        avecFlash(c, m.flash > 0, 20, (k) => oeuvreVivante(k, img, !m.vaincu && st.eveil.phase === 'combat', t + m.k * 300), m.x * T - 10, m.y * T - 12 + bob);
+        c.restore();
+      } });
     }
     const b = st.boss;
     if (b) {
@@ -355,28 +399,13 @@ export function creerCombat({ annoncer, banniere, hud }) {
     if (colere) { r(c, x - 1, y - 2, 3, 1, '#1a1c2c'); r(c, x + ec + 1, y - 2, 3, 1, '#1a1c2c'); }
   }
 
-  function dessinerGardien(c, z, t) {
-    const f = Math.floor(t / 180) % 2;
-    if (z === 'espace') { // débris spatial en feu
-      r(c, 1, 9 + f, 4, 2, '#ef7d57'); r(c, 0, 7, 3, 2, '#ffcd75');
-      r(c, 4, 4, 9, 9, '#1a1c2c'); r(c, 5, 5, 7, 7, '#566c86'); r(c, 5, 5, 3, 2, '#94b0c2'); r(c, 9, 9, 2, 2, '#333c57');
-      yeux(c, 6, 7, 3, true);
-    } else if (z === 'sante') { // microbe
-      const pics = [[7, 1], [7, 13], [1, 7], [13, 7], [3, 3], [11, 3], [3, 11], [11, 11]];
-      for (const [x, y] of pics) r(c, x + (f && x === 7 ? 0 : 0), y, 2, 2, '#38b764');
-      r(c, 3, 3, 10, 10, '#1a1c2c'); r(c, 4, 4, 8, 8, '#a7f070'); r(c, 5, 5, 2, 2, '#e8ffd0'); r(c, 9, 10, 2, 1, '#257179');
-      yeux(c, 5, 6, 4, true);
-    } else if (z === 'climat') { // nuage de CO2
-      r(c, 2, 6, 12, 7, '#1a1c2c'); r(c, 4, 3, 6, 4, '#1a1c2c'); r(c, 9, 4, 4, 3, '#1a1c2c');
-      r(c, 3, 7, 10, 5, '#566c86'); r(c, 5, 4, 4, 3, '#566c86'); r(c, 10, 5, 2, 2, '#566c86'); r(c, 5, 4, 2, 1, '#94b0c2');
-      yeux(c, 5, 7, 4, true);
-      r(c, 4 + f, 13, 1, 2, '#333c57'); r(c, 10 - f, 13, 1, 2, '#333c57');
-    } else { // bug
-      r(c, 3, 12 - f, 2, 2, '#1a1c2c'); r(c, 11, 11 + f, 2, 2, '#1a1c2c'); r(c, 2, 8 + f, 2, 1, '#1a1c2c'); r(c, 12, 8 - f, 2, 1, '#1a1c2c');
-      r(c, 4, 4, 8, 9, '#1a1c2c'); r(c, 5, 5, 6, 7, '#7a3a8a'); r(c, 7, 5, 1, 7, '#1a1c2c'); r(c, 5, 5, 2, 2, '#c58ad6');
-      r(c, 5, 1, 1, 3, '#1a1c2c'); r(c, 10, 1, 1, 3, '#1a1c2c'); r(c, 5, 2, 6, 3, '#1a1c2c');
-      r(c, 6, 3, 1, 1, '#73eff7'); r(c, 9, 3, 1, 1, '#73eff7');
-    }
+  function oeuvreVivante(c, img, colere, t) {
+    // contour sombre autour du sprite de l'œuvre, puis l'œuvre, puis des yeux
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) c.drawImage(img, 2 + dx, 2 + dy, 16, 16);
+    c.globalCompositeOperation = 'source-in'; c.fillStyle = colere ? '#b13e53' : '#1a1c2c'; c.fillRect(0, 0, 20, 20);
+    c.globalCompositeOperation = 'source-over';
+    c.drawImage(img, 2, 2, 16, 16);
+    if (colere) { const cl = Math.floor(t / 900) % 6 === 0; yeux(c, 5, 7, 7, true); if (cl) { r(c, 5, 7, 3, 3, '#1a1c2c'); r(c, 12, 7, 3, 3, '#1a1c2c'); } }
   }
 
   function dessinerBoss(c, z, t, phase) {
@@ -425,13 +454,16 @@ export function creerCombat({ annoncer, banniere, hud }) {
   }
 
   function majHud() {
-    hud({ actif: actif(), mode, boss: st.boss && st.boss.phase !== 'mort' ? { nom: st.boss.nom, pv: st.boss.pv, max: st.boss.max } : null, salles: progres.salles.length, objets: progres.objets.length });
+    const eveil = st.eveil ? { nom: 'Œuvres réveillées', pv: st.eveil.ennemis.filter((m) => !m.vaincu).length, max: st.eveil.ennemis.length } : null;
+    hud({ actif: actif(), mode, boss: st.boss && st.boss.phase !== 'mort' ? { nom: st.boss.nom, pv: st.boss.pv, max: st.boss.max } : eveil, salles: progres.salles.length, portes: progres.portes.length });
   }
 
   return {
     brancher, maj, sprites, dessinerApres, decalage, attaque, entreeZone, etatObjet, changerMode, reinitialiser, actif,
     bloque: (x, y) => actif() && caseBoss(x, y),
     clignote: () => st.invul > 0 && Math.floor(st.invul / 90) % 2 === 0,
-    raisonVerrou: (o) => (etatObjet(o) === 'scelle' ? `Cette œuvre est scellée : battez d’abord le boss de la salle ${o.salle.titre}.` : `Cette œuvre est gardée : battez le ${GARDIEN[o.salle.id].toLowerCase()} qui la protège (Espace ou X pour attaquer).`),
+    porteVerrouillee,
+    raisonVerrou: (o) => (etatObjet(o) === 'eveil' ? 'Cette œuvre s’est réveillée : battez-la d’abord !' : `Cette œuvre est scellée : battez d’abord le boss à l’entrée de l’aile ${o.salle.titre}.`),
+    raisonPorte: (p) => (p.type === 'boss' ? 'La porte est verrouillée tant que le boss n’est pas vaincu.' : 'Cette porte du temps est verrouillée. Approchez-vous depuis la salle et appuyez sur Entrée pour lancer le combat.'),
   };
 }

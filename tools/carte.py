@@ -1,76 +1,92 @@
 """Génère data/carte.json (plan continu du musée) et place les œuvres dans rooms/*.json.
-Usage : python3 tools/carte.py (depuis la racine du dépôt)."""
+Hall central, et 4 ailes de 3 salles (une par période) : Espace au nord, Numérique au sud,
+Santé à l'ouest, Climat à l'est. Usage : python3 tools/carte.py (depuis la racine du dépôt)."""
 import json
-W, H = 46, 40
+W, H = 102, 80
 g = [[' '] * W for _ in range(H)]
 zones = {}
 
-def salle(id, x0, y0, x1, y1):
+def salle(id, x0, y0, x1, y1, theme, periode):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
-            bord = x in (x0, x1) or y in (y0, y1)
-            if bord:
+            if x in (x0, x1) or y in (y0, y1):
                 if g[y][x] == ' ': g[y][x] = '#'
             else:
                 g[y][x] = '.'
-    zones[id] = [x0 + 1, y0 + 1, x1 - 1, y1 - 1]
+    zones[id] = {"rect": [x0 + 1, y0 + 1, x1 - 1, y1 - 1], "theme": theme, "periode": periode}
 
-salle('espace', 14, 0, 31, 13)
-salle('hall', 14, 13, 31, 26)
-salle('sante', 0, 13, 14, 26)
-salle('climat', 31, 13, 45, 26)
-salle('numerique', 14, 26, 31, 39)
+HX0, HY0, HX1, HY1 = 42, 33, 59, 46
+salle('hall', HX0, HY0, HX1, HY1, 'hall', 0)
+portes = []
+def porte(id, theme, typ, sens, cases, entree, de, vers):
+    portes.append({"id": id, "salle": theme, "type": typ, "sens": sens, "cases": cases, "entree": entree, "de": de, "vers": vers})
+    for x, y in cases: g[y][x] = 'D'
 
-portes = [
-    {"id": "porte-espace", "salle": "espace", "sens": "h", "cases": [[22, 13], [23, 13]], "entree": [22, 11]},
-    {"id": "porte-numerique", "salle": "numerique", "sens": "h", "cases": [[22, 26], [23, 26]], "entree": [22, 28]},
-    {"id": "porte-sante", "salle": "sante", "sens": "v", "cases": [[14, 19], [14, 20]], "entree": [12, 19]},
-    {"id": "porte-climat", "salle": "climat", "sens": "v", "cases": [[31, 19], [31, 20]], "entree": [33, 19]},
-]
-for p in portes:
-    for x, y in p["cases"]: g[y][x] = 'D'
+for i in range(3):
+    n = i + 1
+    # Espace (nord)
+    y1 = HY0 - 11 * i; y0 = y1 - 11
+    salle(f'espace-{n}', HX0, y0, HX1, y1, 'espace', n)
+    # Numérique (sud)
+    y0s = HY1 + 11 * i; y1s = y0s + 11
+    salle(f'numerique-{n}', HX0, y0s, HX1, y1s, 'numerique', n)
+    # Santé (ouest)
+    x1 = HX0 - 14 * i; x0 = x1 - 14
+    salle(f'sante-{n}', x0, HY0, x1, HY1, 'sante', n)
+    # Climat (est)
+    x0e = HX1 + 14 * i; x1e = x0e + 14
+    salle(f'climat-{n}', x0e, HY0, x1e, HY1, 'climat', n)
+
+for i in range(3):
+    n = i + 1
+    typ = 'boss' if n == 1 else 'temps'
+    de = lambda t: 'hall' if n == 1 else f'{t}-{n - 1}'
+    y = HY0 - 11 * i
+    porte(f'porte-espace-{n}', 'espace', typ, 'h', [[50, y], [51, y]], [50, y - 2], de('espace'), f'espace-{n}')
+    y = HY1 + 11 * i
+    porte(f'porte-numerique-{n}', 'numerique', typ, 'h', [[50, y], [51, y]], [50, y + 2], de('numerique'), f'numerique-{n}')
+    x = HX0 - 14 * i
+    porte(f'porte-sante-{n}', 'sante', typ, 'v', [[x, 39], [x, 40]], [x - 2, 39], de('sante'), f'sante-{n}')
+    x = HX1 + 14 * i
+    porte(f'porte-climat-{n}', 'climat', typ, 'v', [[x, 39], [x, 40]], [x + 2, 39], de('climat'), f'climat-{n}')
 
 def put(c, pts):
     for x, y in pts: g[y][x] = c
 
-# Hall : tapis rouge en croix, fontaine, colonnes, bancs, plantes
-for y in range(14, 26): put('r', [(22, y), (23, y)])
-for x in range(15, 31): put('r', [(x, 19), (x, 20)])
-put('F', [(22, 19), (23, 19), (22, 20), (23, 20)])
-put('c', [(17, 16), (28, 16), (17, 23), (28, 23)])
-put('b', [(19, 16), (20, 16), (25, 16), (26, 16), (19, 23), (20, 23), (25, 23), (26, 23)])
-put('p', [(15, 14), (30, 14), (15, 25), (30, 25)])
-# Décor des salles (rendu selon le thème de la salle)
-put('p', [(15, 1), (30, 1), (15, 12), (30, 12)])
-put('p', [(1, 14), (1, 25), (13, 14), (13, 25)])
-put('p', [(32, 14), (44, 14), (32, 25), (44, 25)])
-put('p', [(15, 27), (30, 27), (15, 38), (30, 38)])
+# Hall : tapis en croix, fontaine, colonnes, bancs, plantes
+for y in range(HY0 + 1, HY1): put('r', [(50, y), (51, y)])
+for x in range(HX0 + 1, HX1): put('r', [(x, 39), (x, 40)])
+put('F', [(50, 39), (51, 39), (50, 40), (51, 40)])
+put('c', [(45, 36), (56, 36), (45, 43), (56, 43)])
+put('b', [(47, 36), (48, 36), (53, 36), (54, 36), (47, 43), (48, 43), (53, 43), (54, 43)])
+put('p', [(43, 34), (58, 34), (43, 45), (58, 45)])
+# Plantes (ou décor du thème) dans les coins de chaque salle
+for id, z in zones.items():
+    if id == 'hall': continue
+    x0, y0, x1, y1 = z["rect"]
+    put('p', [(x0, y0), (x1, y0), (x0, y1), (x1, y1)])
 
-
-
-
-
-POS = {
-    'espace': [(17, 3), (21, 3), (24, 3), (28, 3), (17, 8), (28, 8)],
-    'sante': [(3, 16), (7, 16), (11, 16), (3, 23), (7, 23), (11, 23)],
-    'climat': [(34, 16), (38, 16), (42, 16), (34, 23), (38, 23), (42, 23)],
-    'numerique': [(17, 35), (21, 35), (24, 35), (28, 35), (17, 30), (28, 30)],
-}
-for sid, pts in POS.items():
+# Œuvres : dans les coins intérieurs, hors du passage entre les portes
+pos_objets = {}
+for sid in ('espace', 'sante', 'climat', 'numerique'):
     f = f'rooms/{sid}.json'
     d = json.load(open(f))
     d.pop('carte', None)
-    for o, (x, y) in zip(d['objets'], pts):
-        o['x'], o['y'] = x, y
-        assert g[y][x] == '.', (sid, x, y, g[y][x])
-        g[y][x] = 'O'
+    for n in (1, 2, 3):
+        x0, y0, x1, y1 = zones[f'{sid}-{n}']["rect"]
+        coins = [(x0 + 2, y0 + 2), (x1 - 2, y0 + 2), (x0 + 2, y1 - 2), (x1 - 2, y1 - 2)]
+        objs = [o for o in d['objets'] if o['periode'] == n]
+        assert len(objs) <= 4, (sid, n)
+        for o, (x, y) in zip(objs, coins):
+            o['x'], o['y'] = x, y
+            assert g[y][x] == '.', (sid, x, y, g[y][x])
+            o['zone'] = f'{sid}-{n}'
     json.dump(d, open(f, 'w'), ensure_ascii=False, indent=2)
-for sid, pts in POS.items():
-    for x, y in pts: g[y][x] = '.'   # les œuvres sont posées par le moteur
 
 json.dump({
     "largeur": W, "hauteur": H,
-    "depart": [22, 23],
+    "depart": [50, 43],
+    "fontaine": [50, 39],
     "zones": zones,
     "portes": portes,
     "carte": [''.join(r) for r in g],
