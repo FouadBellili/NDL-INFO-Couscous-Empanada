@@ -51,6 +51,7 @@ async function demarrer() {
   let modeSauve = 'normal';
   try { modeSauve = localStorage.getItem('musee-mode') || 'normal'; } catch { /* rien */ }
   choixMode.value = modeSauve;
+  const changerModeSansSauver = combat.changerMode;
   combat.changerMode = ((f) => (m) => { f(m); try { localStorage.setItem('musee-mode', m); } catch { /* rien */ } })(combat.changerMode);
   const musee = creerMusee({
     ecran: document.getElementById('ecran'),
@@ -123,7 +124,7 @@ async function demarrer() {
     });
   };
   const lancerVisite = (n) => {
-    if (combat.actif()) { choixMode.value = 'libre'; combat.changerMode('libre'); banniere('Visite guidée', 'Les combats sont désactivés pendant la visite guidée.'); }
+    if (combat.actif()) { choixMode.value = 'libre'; changerModeSansSauver('libre'); banniere('Visite guidée', 'Les combats sont désactivés pendant la visite guidée. Ils reviendront au prochain chargement de la page.'); }
     etape(n);
   };
   document.getElementById('btn-visite').addEventListener('click', () => lancerVisite(0));
