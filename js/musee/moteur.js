@@ -288,6 +288,13 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     monde.append(b);
   }
 
+  // petite indication « Appuyez sur Entrée » près d'une porte fermée (texte HTML, net à toutes les échelles)
+  const indice = document.createElement('div');
+  indice.className = 'indice-porte'; indice.hidden = true; indice.setAttribute('aria-hidden', 'true');
+  indice.innerHTML = 'Appuyez sur <kbd>Entrée</kbd>';
+  monde.append(indice);
+  let indiceAffiche = null;
+
   // ---------- Taille de l'écran ----------
   function redimensionner() {
     const larg = ecran.parentElement.clientWidth - 8;
@@ -390,16 +397,22 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     // bulle d'aide au-dessus de l'œuvre proche
     const immobile = joueur.t >= 1 && !joueur.chemin.length;
     if (proche && combat.etatObjet(proche) === 'libre' && immobile) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
-    else if (immobile) {
+    let indiceEn = null;
+    if (!(proche && combat.etatObjet(proche) === 'libre') && immobile) {
       // bulle au-dessus d'une porte fermée voisine (devant le joueur en priorité)
       const voisines = [devant(), ...Object.values(DIRS).map(([dx, dy]) => [joueur.x + dx, joueur.y + dy]), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([dx, dy]) => [joueur.x + dx, joueur.y + dy])];
       for (const [x, y] of voisines) {
         const p = porteEn(x, y);
         if (!p || p.ouverture >= 1) continue;
         if (p.type === 'secret' && (x !== devant()[0] || y !== devant()[1])) continue;
-        bulle(ctx, x * T + 8 - cx, y * T - 6 - cy, t);
+        indiceEn = `${x},${y}`;
         break;
       }
+    }
+    if (indiceEn !== indiceAffiche) {
+      indiceAffiche = indiceEn;
+      indice.hidden = !indiceEn;
+      if (indiceEn) { const [x, y] = indiceEn.split(',').map(Number); indice.style.setProperty('--x', x); indice.style.setProperty('--y', y); }
     }
     monde.style.transform = `translate(${-cx * echelle}px, ${-cy * echelle}px)`;
     dessinerMiniCarte();
