@@ -69,3 +69,13 @@
 .lien { background: none; border: 0; padding: 0; font: inherit; color: var(--couleur-lien); text-decoration: underline; cursor: pointer; margin-left: 0.6rem; }
 .regles { max-width: 50rem; margin: 1rem auto 0; }
 .regles summary { cursor: pointer; font-weight: 700; }
+
+.indice-porte {
+  position: absolute; pointer-events: none; white-space: nowrap; z-index: 2;
+  left: calc((var(--x) * 16px + 8px) * var(--echelle)); top: calc(var(--y) * 16px * var(--echelle) - 6px);
+  transform: translate(-50%, -100%);
+  font: 600 11px/1.2 system-ui, sans-serif; color: #f4f4f4;
+  background: rgba(26, 28, 44, 0.88); border: 1px solid #ffcd75; border-radius: 4px; padding: 3px 6px;
+}
+.indice-porte[hidden] { display: none; }
+.indice-porte kbd { font: inherit; color: #1a1c2c; background: #ffcd75; border-radius: 3px; padding: 0 4px; }
