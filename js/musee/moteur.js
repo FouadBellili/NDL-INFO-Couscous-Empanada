@@ -388,7 +388,19 @@ export function creerMusee({ ecran, canvas, monde, plan, salles, images, ouvrirO
     }
     combat.dessinerApres(ctx, t, cx, cy);
     // bulle d'aide au-dessus de l'œuvre proche
-    if (proche && combat.etatObjet(proche) === 'libre' && joueur.t >= 1 && !joueur.chemin.length) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
+    const immobile = joueur.t >= 1 && !joueur.chemin.length;
+    if (proche && combat.etatObjet(proche) === 'libre' && immobile) bulle(ctx, proche.x * T + 8 - cx, proche.y * T - 12 - cy, t);
+    else if (immobile) {
+      // bulle au-dessus d'une porte fermée voisine (devant le joueur en priorité)
+      const voisines = [devant(), ...Object.values(DIRS).map(([dx, dy]) => [joueur.x + dx, joueur.y + dy]), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([dx, dy]) => [joueur.x + dx, joueur.y + dy])];
+      for (const [x, y] of voisines) {
+        const p = porteEn(x, y);
+        if (!p || p.ouverture >= 1) continue;
+        if (p.type === 'secret' && (x !== devant()[0] || y !== devant()[1])) continue;
+        bulle(ctx, x * T + 8 - cx, y * T - 6 - cy, t);
+        break;
+      }
+    }
     monde.style.transform = `translate(${-cx * echelle}px, ${-cy * echelle}px)`;
     dessinerMiniCarte();
   }
