@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le musée</title>
+<script>
+  // Ancienne adresse : redirige vers le musée en une seule carte.
+  const p = new URLSearchParams(location.search); const q = new URLSearchParams();
+  if (p.get('id')) q.set('salle', p.get('id')); if (p.has('visite')) q.set('visite', p.get('visite'));
+  location.replace('musee.html' + (q.toString() ? '?' + q : ''));
+</script>
+</head>
+<body><p><a href="musee.html">Entrer dans le musée</a></p></body>
+</html>

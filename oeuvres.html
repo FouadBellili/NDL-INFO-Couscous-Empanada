@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toutes les œuvres · Musée des souvenirs du futur</title>
+<meta name="description" content="Un musée en pixel art des réussites de l'Humanité entre 2006 et 2046, ouvert à toutes et tous. Nuit de l'Info 2026.">
+<link rel="icon" href="assets/brand/logo.png" type="image/png">
+<link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oeuvres.css">
+<link rel="stylesheet" href="css/zoom.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="index.html"><img class="pixel" src="assets/brand/logo.png" alt="" width="16" height="16"><span>Musée des souvenirs du futur</span></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Hall d’accueil</a></li>
+    <li><a href="oeuvres.html">Toutes les œuvres</a></li>
+    <li><a href="musee.html">Entrer dans le musée</a></li>
+  </ul></nav>
+</header>
+<main id="contenu" tabindex="-1">
+<h1>Toutes les œuvres</h1>
+<p>La collection complète du musée, sans plan ni personnage. Choisissez une œuvre pour l’ouvrir.</p>
+<form class="filtres" aria-label="Filtrer les œuvres" onsubmit="return false">
+  <div><label for="f-salle">Salle</label><select id="f-salle"><option value="">Toutes les salles</option></select></div>
+  <div><label for="f-statut">Type</label><select id="f-statut"><option value="">Toutes</option><option value="reel">Réussites réelles (2006-2026)</option><option value="imagine">Souvenirs du futur (2026-2046)</option></select></div>
+  <div><label for="f-tri">Ordre</label><select id="f-tri"><option value="asc">De la plus ancienne à la plus récente</option><option value="desc">De la plus récente à la plus ancienne</option></select></div>
+</form>
+<p id="compte"></p>
+<ul class="oeuvres" id="oeuvres"></ul>
+</main>
+<footer class="pied">
+  <ul>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="confidentialite.html">Confidentialité</a></li>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="credits.html">Crédits et licences</a></li>
+    <li><a href="https://github.com/FouadBellili/NDL-INFO-Couscous-Empanada">Code source</a></li>
+  </ul>
+  <p>Réalisé pendant la Nuit de l’Info 2026 par l’équipe Couscous-Empanada. Code sous licence MIT, contenus sous licence CC BY-SA 4.0. Aucun cookie, aucun traceur.</p>
+</footer>
+<div id="annonce" class="sr-only" aria-live="polite"></div>
+<script type="module" src="js/ui/oeuvres.js"></script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+{
+ "largeur": 102,
+ "hauteur": 80,
+ "depart": [
+  50,
+  43
+ ],
+ "fontaine": [
+  50,
+  39
+ ],
+ "zones": {
+  "hall": {
+   "rect": [
+    43,
+    34,
+    58,
+    45
+   ],
+   "theme": "hall",
+   "periode": 0
+  },
+  "espace-1": {
+   "rect": [
+    43,
+    23,
+    58,
+    32
+   ],
+   "theme": "espace",
+   "periode": 1
+  },
+  "numerique-1": {
+   "rect": [
+    43,
+    47,
+    58,
+    56
+   ],
+   "theme": "numerique",
+   "periode": 1
+  },
+  "sante-1": {
+   "rect": [
+    29,
+    34,
+    41,
+    45
+   ],
+   "theme": "sante",
+   "periode": 1
+  },
+  "climat-1": {
+   "rect": [
+    60,
+    34,
+    72,
+    45
+   ],
+   "theme": "climat",
+   "periode": 1
+  },
+  "espace-2": {
+   "rect": [
+    43,
+    12,
+    58,
+    21
+   ],
+   "theme": "espace",
+   "periode": 2
+  },
+  "numerique-2": {
+   "rect": [
+    43,
+    58,
+    58,
+    67
+   ],
+   "theme": "numerique",
+   "periode": 2
+  },
+  "sante-2": {
+   "rect": [
+    15,
+    34,
+    27,
+    45
+   ],
+   "theme": "sante",
+   "periode": 2
+  },
+  "climat-2": {
+   "rect": [
+    74,
+    34,
+    86,
+    45
+   ],
+   "theme": "climat",
+   "periode": 2
+  },
+  "espace-3": {
+   "rect": [
+    43,
+    1,
+    58,
+    10
+   ],
+   "theme": "espace",
+   "periode": 3
+  },
+  "numerique-3": {
+   "rect": [
+    43,
+    69,
+    58,
+    78
+   ],
+   "theme": "numerique",
+   "periode": 3
+  },
+  "sante-3": {
+   "rect": [
+    1,
+    34,
+    13,
+    45
+   ],
+   "theme": "sante",
+   "periode": 3
+  },
+  "climat-3": {
+   "rect": [
+    88,
+    34,
+    100,
+    45
+   ],
+   "theme": "climat",
+   "periode": 3
+  },
+  "secret-no": {
+   "rect": [
+    31,
+    25,
+    41,
+    32
+   ],
+   "theme": "secret",
+   "periode": 0,
+   "nom": "Cabinet des collectifs passionnés"
+  },
+  "secret-ne": {
+   "rect": [
+    60,
+    25,
+    70,
+    32
+   ],
+   "theme": "secret",
+   "periode": 0,
+   "nom": "Cabinet des hasards heureux"
+  },
+  "secret-so": {
+   "rect": [
+    31,
+    47,
+    41,
+    54
+   ],
+   "theme": "secret",
+   "periode": 0,
+   "nom": "Cabinet des jeunes inventeurs"
+  },
+  "secret-se": {
+   "rect": [
+    60,
+    47,
+    70,
+    54
+   ],
+   "theme": "secret",
+   "periode": 0,
+   "nom": "Cabinet du voyage dans le temps"
+  }
+ },
+ "portes": [
+  {
+   "id": "porte-espace-1",
+   "salle": "espace",
+   "type": "entree",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     33
+    ],
+    [
+     51,
+     33
+    ]
+   ],
+   "entree": [
+    50,
+    31
+   ],
+   "de": "hall",
+   "vers": "espace-1"
+  },
+  {
+   "id": "porte-numerique-1",
+   "salle": "numerique",
+   "type": "entree",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     46
+    ],
+    [
+     51,
+     46
+    ]
+   ],
+   "entree": [
+    50,
+    48
+   ],
+   "de": "hall",
+   "vers": "numerique-1"
+  },
+  {
+   "id": "porte-sante-1",
+   "salle": "sante",
+   "type": "entree",
+   "sens": "v",
+   "cases": [
+    [
+     42,
+     39
+    ],
+    [
+     42,
+     40
+    ]
+   ],
+   "entree": [
+    40,
+    39
+   ],
+   "de": "hall",
+   "vers": "sante-1"
+  },
+  {
+   "id": "porte-climat-1",
+   "salle": "climat",
+   "type": "entree",
+   "sens": "v",
+   "cases": [
+    [
+     59,
+     39
+    ],
+    [
+     59,
+     40
+    ]
+   ],
+   "entree": [
+    61,
+    39
+   ],
+   "de": "hall",
+   "vers": "climat-1"
+  },
+  {
+   "id": "porte-espace-2",
+   "salle": "espace",
+   "type": "temps",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     22
+    ],
+    [
+     51,
+     22
+    ]
+   ],
+   "entree": [
+    50,
+    20
+   ],
+   "de": "espace-1",
+   "vers": "espace-2"
+  },
+  {
+   "id": "porte-numerique-2",
+   "salle": "numerique",
+   "type": "temps",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     57
+    ],
+    [
+     51,
+     57
+    ]
+   ],
+   "entree": [
+    50,
+    59
+   ],
+   "de": "numerique-1",
+   "vers": "numerique-2"
+  },
+  {
+   "id": "porte-sante-2",
+   "salle": "sante",
+   "type": "temps",
+   "sens": "v",
+   "cases": [
+    [
+     28,
+     39
+    ],
+    [
+     28,
+     40
+    ]
+   ],
+   "entree": [
+    26,
+    39
+   ],
+   "de": "sante-1",
+   "vers": "sante-2"
+  },
+  {
+   "id": "porte-climat-2",
+   "salle": "climat",
+   "type": "temps",
+   "sens": "v",
+   "cases": [
+    [
+     73,
+     39
+    ],
+    [
+     73,
+     40
+    ]
+   ],
+   "entree": [
+    75,
+    39
+   ],
+   "de": "climat-1",
+   "vers": "climat-2"
+  },
+  {
+   "id": "porte-espace-3",
+   "salle": "espace",
+   "type": "temps",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     11
+    ],
+    [
+     51,
+     11
+    ]
+   ],
+   "entree": [
+    50,
+    9
+   ],
+   "de": "espace-2",
+   "vers": "espace-3"
+  },
+  {
+   "id": "porte-numerique-3",
+   "salle": "numerique",
+   "type": "temps",
+   "sens": "h",
+   "cases": [
+    [
+     50,
+     68
+    ],
+    [
+     51,
+     68
+    ]
+   ],
+   "entree": [
+    50,
+    70
+   ],
+   "de": "numerique-2",
+   "vers": "numerique-3"
+  },
+  {
+   "id": "porte-sante-3",
+   "salle": "sante",
+   "type": "temps",
+   "sens": "v",
+   "cases": [
+    [
+     14,
+     39
+    ],
+    [
+     14,
+     40
+    ]
+   ],
+   "entree": [
+    12,
+    39
+   ],
+   "de": "sante-2",
+   "vers": "sante-3"
+  },
+  {
+   "id": "porte-climat-3",
+   "salle": "climat",
+   "type": "temps",
+   "sens": "v",
+   "cases": [
+    [
+     87,
+     39
+    ],
+    [
+     87,
+     40
+    ]
+   ],
+   "entree": [
+    89,
+    39
+   ],
+   "de": "climat-2",
+   "vers": "climat-3"
+  },
+  {
+   "id": "porte-secret-no",
+   "salle": "secrets",
+   "type": "secret",
+   "sens": "h",
+   "cases": [
+    [
+     35,
+     33
+    ]
+   ],
+   "entree": [
+    35,
+    31
+   ],
+   "de": "sante-1",
+   "vers": "secret-no",
+   "enigme": {
+    "question": "Une phrase est gravée dans le mur : « Elles ont découvert les ciseaux qui coupent l’ADN. Qui sont-elles ? »",
+    "choix": [
+     "Katalin Karikó et Drew Weissman",
+     "Emmanuelle Charpentier et Jennifer Doudna",
+     "Demis Hassabis et John Jumper"
+    ],
+    "bonne": 1,
+    "indice": "Indice : regardez la fiche des ciseaux génétiques CRISPR, dans cette salle."
+   }
+  },
+  {
+   "id": "porte-secret-ne",
+   "salle": "secrets",
+   "type": "secret",
+   "sens": "v",
+   "cases": [
+    [
+     59,
+     27
+    ]
+   ],
+   "entree": [
+    61,
+    27
+   ],
+   "de": "espace-1",
+   "vers": "secret-ne",
+   "enigme": {
+    "question": "Une phrase est gravée dans le mur : « En quelle année a-t-on vu pour la première fois l’ombre d’un trou noir ? »",
+    "choix": [
+     "2015",
+     "2019",
+     "2021"
+    ],
+    "bonne": 1,
+    "indice": "Indice : une œuvre de cette salle montre un anneau orange autour d’un cercle noir."
+   }
+  },
+  {
+   "id": "porte-secret-so",
+   "salle": "secrets",
+   "type": "secret",
+   "sens": "v",
+   "cases": [
+    [
+     42,
+     51
+    ]
+   ],
+   "entree": [
+    40,
+    51
+   ],
+   "de": "numerique-1",
+   "vers": "secret-so",
+   "enigme": {
+    "question": "Une phrase est gravée dans le mur : « Je suis grand comme une carte de crédit. Combien coûtais-je à ma sortie ? »",
+    "choix": [
+     "Environ 35 dollars",
+     "Environ 350 dollars",
+     "Environ 3 500 dollars"
+    ],
+    "bonne": 0,
+    "indice": "Indice : regardez la fiche du Raspberry Pi, dans cette salle."
+   }
+  },
+  {
+   "id": "porte-secret-se",
+   "salle": "secrets",
+   "type": "secret",
+   "sens": "h",
+   "cases": [
+    [
+     65,
+     46
+    ]
+   ],
+   "entree": [
+    65,
+    48
+   ],
+   "de": "climat-1",
+   "vers": "secret-se",
+   "enigme": {
+    "question": "Une phrase est gravée dans le mur : « Combien de pays étaient réunis à la COP21 pour l’Accord de Paris ? »",
+    "choix": [
+     "27",
+     "195",
+     "50"
+    ],
+    "bonne": 1,
+    "indice": "Indice : regardez la fiche de l’Accord de Paris, dans cette salle."
+   }
+  }
+ ],
+ "carte": [
+  "                                          ##################                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          ########DD########                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          ########DD########                                          ",
+  "                                          #p..............p#                                          ",
+  "                              #############................#############                              ",
+  "                              #p.........p#................#p.........p#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................D...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #p.........p#p..............p#p.........p#                              ",
+  "###################################D##############DD##################################################",
+  "#p...........p#p...........p#p...........p#p......rr......p#p...........p#p...........p#p...........p#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#.............#.............#.............#..c.bb.rr.bb.c..#.............#.............#.............#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#.............D.............D.............DrrrrrrrFFrrrrrrrD.............D.............D.............#",
+  "#.............D.............D.............DrrrrrrrFFrrrrrrrD.............D.............D.............#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#.............#.............#.............#..c.bb.rr.bb.c..#.............#.............#.............#",
+  "#.............#.............#.............#.......rr.......#.............#.............#.............#",
+  "#p...........p#p...........p#p...........p#p......rr......p#p...........p#p...........p#p...........p#",
+  "##################################################DD#############D####################################",
+  "                              #p.........p#p..............p#p.........p#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........D................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #...........#................#...........#                              ",
+  "                              #p.........p#................#p.........p#                              ",
+  "                              #############................#############                              ",
+  "                                          #p..............p#                                          ",
+  "                                          ########DD########                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          ########DD########                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #................#                                          ",
+  "                                          #p..............p#                                          ",
+  "                                          ##################                                          "
+ ]
+}

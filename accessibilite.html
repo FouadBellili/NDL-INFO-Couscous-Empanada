@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibilité · Musée des souvenirs du futur</title>
+<meta name="description" content="Un musée en pixel art des réussites de l'Humanité entre 2006 et 2046, ouvert à toutes et tous. Nuit de l'Info 2026.">
+<link rel="icon" href="assets/brand/logo.png" type="image/png">
+<link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="index.html"><img class="pixel" src="assets/brand/logo.png" alt="" width="16" height="16"><span>Musée des souvenirs du futur</span></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Hall d’accueil</a></li>
+    <li><a href="oeuvres.html">Toutes les œuvres</a></li>
+    <li><a href="musee.html">Entrer dans le musée</a></li>
+  </ul></nav>
+</header>
+<main id="contenu" tabindex="-1">
+<div class="page-texte">
+<h1>Accessibilité</h1>
+<p>Notre musée doit être ouvert à toutes et tous. Voici ce que nous avons prévu.</p>
+<ul>
+  <li><strong>Clavier seul :</strong> tout se fait au clavier. Flèches ou Z Q S D pour marcher, Entrée pour regarder une œuvre, Tab pour passer d’une œuvre à l’autre, Échap pour fermer une fiche.</li>
+  <li><strong>Combats facultatifs :</strong> le mode « Visite libre, sans combat » ouvre tout le musée d’un coup ; le mode « Aventure facile » donne plus de cœurs et plus de temps pour esquiver. La visite guidée désactive les combats.</li>
+  <li><strong>Sans jouer :</strong> on peut cliquer directement sur une œuvre, ou utiliser la page <a href="oeuvres.html">Toutes les œuvres</a>, une simple liste filtrable.</li>
+  <li><strong>Lecteurs d’écran :</strong> chaque œuvre est un vrai bouton avec un nom ; les déplacements devant une œuvre sont annoncés ; les images ont un texte alternatif.</li>
+  <li><strong>Lecture à voix haute</strong> de chaque fiche, avec la voix de votre navigateur.</li>
+  <li><strong>Textes « faciles à lire » :</strong> chaque fiche commence par une phrase courte qui résume l’œuvre.</li>
+  <li><strong>Mouvements réduits :</strong> si vous l’avez demandé à votre système, les animations sont coupées.</li>
+  <li><strong>Contrastes</strong> élevés et texte agrandissable avec le zoom du navigateur.</li>
+</ul>
+<p>Un problème ? Signalez-le dans les <a href="https://github.com/FouadBellili/NDL-INFO-Couscous-Empanada/issues">issues du dépôt</a>.</p>
+</div>
+</main>
+<footer class="pied">
+  <ul>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="confidentialite.html">Confidentialité</a></li>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="credits.html">Crédits et licences</a></li>
+    <li><a href="https://github.com/FouadBellili/NDL-INFO-Couscous-Empanada">Code source</a></li>
+  </ul>
+  <p>Réalisé pendant la Nuit de l’Info 2026 par l’équipe Couscous-Empanada. Code sous licence MIT, contenus sous licence CC BY-SA 4.0. Aucun cookie, aucun traceur.</p>
+</footer>
+<div id="annonce" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
